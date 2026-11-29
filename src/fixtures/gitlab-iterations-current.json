@@ -1,0 +1,16 @@
+[
+  {
+    "id": 77,
+    "iid": 14,
+    "sequence": 14,
+    "group_id": 4711,
+    "title": null,
+    "description": null,
+    "state": 2,
+    "created_at": "2026-11-01T09:00:00.000Z",
+    "updated_at": "2026-11-01T09:00:00.000Z",
+    "start_date": "2026-11-23",
+    "due_date": "2026-12-06",
+    "web_url": "https://gitlab.com/groups/acme/-/iterations/77"
+  }
+]

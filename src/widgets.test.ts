@@ -31,6 +31,11 @@ function variants(): [string, BoardData][] {
   const draft = demoRaw(NOW);
   draft.cards.push({ id: 'draft', title: 'Draft', columnId: '', assignees: ['you'], labels: [], enteredAt: NOW - 9 * DAY, updatedAt: NOW });
   const noStatus = computeBoard(draft, DEMO_OPTIONS, NOW, { provider: 'github', key: 'k' }).data;
+  // A GitLab board: its own Open and Closed lists, an issue in two lists, times from the last update (~).
+  const gl = demoRaw(NOW);
+  gl.columns = [{ id: 'open', name: 'Open', builtin: 'open' }, ...gl.columns.slice(1, 4), { id: 'closed', name: 'Closed', builtin: 'closed', done: true, count: 9 }];
+  gl.cards = gl.cards.filter((c) => c.columnId !== 'done').map((c, i) => ({ ...c, columnId: c.columnId === 'backlog' ? 'open' : c.columnId, approx: i % 2 === 0, ...(c.columnId === 'review' ? { alsoIn: ['doing'] } : {}) }));
+  const gitlabBoard = computeBoard(gl, DEMO_OPTIONS, NOW, { provider: 'gitlab', key: 'k' }).data;
   return [
     ['demo', d],
     ['unconfigured', unconfigured('github', NOW)],
@@ -39,6 +44,7 @@ function variants(): [string, BoardData][] {
     ['ten long columns', wide],
     ['chinese board', chinese],
     ['no status', noStatus],
+    ['gitlab', gitlabBoard],
     ['rate-limited', { ...d, rateLimitedUntil: NOW + 600_000 }],
     ['no columns', { ...d, columns: [] }],
     ['one card', { ...d, mine: d.mine.slice(0, 1), mineTotal: 1, stuck: d.stuck.slice(0, 1), stuckTotal: 1 }],
@@ -164,4 +170,17 @@ test('before any data and while not set up: a message, not an empty tile', () =>
     const u = renderWidget(w, { size: { w: 320, h: 200 }, locale: 'en', now: NOW, sources: { [SOURCE]: unconfigured('trello', NOW) } });
     assert.deepEqual(u.texts, ['No board set up', 'Choose one in Data sources']);
   }
+});
+
+test('board: GitLab\'s Open and Closed in the panel\'s language; an issue in two lists counted in both; "~" for days from the last update', () => {
+  const d = Object.fromEntries(variants()).gitlab!;
+  assert.deepEqual(d.columns.map((c) => [c.name, c.count]), [['Open', 7], ['Ready', 3], ['In progress', 8], ['Review', 4], ['Closed', 9]]);
+  for (const [locale, open, closed] of [['en', 'Open', 'Closed'], ['es', 'Abiertas', 'Cerradas'], ['de', 'Offen', 'Geschlossen'], ['zh-Hans', '未分类', '已关闭'], ['zh-Hant', '未分類', '已關閉']]) {
+    const r = renderWidget(board, { size: { w: 320, h: 240 }, locale: locale!, now: NOW, sources: { [SOURCE]: d }, options: { showCycle: false } });
+    assert.ok(r.texts.includes(open!) && r.texts.includes(closed!), `${locale}: ${r.texts.join(' | ')}`);
+  }
+  const s = renderWidget(stale, { size: { w: 320, h: 240 }, locale: 'en', now: NOW, sources: { [SOURCE]: d } });
+  assert.ok(s.texts.some((t) => /^~\d+ d$/.test(t)), s.texts.join(' | '));
+  const m = renderWidget(mine, { size: { w: 480, h: 480 }, locale: 'es', now: NOW, sources: { [SOURCE]: d }, options: { layout: 'detailed' } });
+  assert.ok(m.texts.includes('Abiertas') || m.texts.some((t) => t.includes('~')), m.texts.join(' | '));
 });

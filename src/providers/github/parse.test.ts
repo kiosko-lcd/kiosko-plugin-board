@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { HttpError, PluginError } from '@kiosko/sdk';
 import { computeBoard } from '../../board.ts';
-import { fakeFetch, readDeps } from '../../fakes.ts';
+import { fakeFetch, readDeps, NO_GITLAB } from '../../fakes.ts';
 import { fixture } from '../../fixtures.ts';
 import type { RawBoard } from '../../types.ts';
 import type { ProviderOptions } from '../provider.ts';
@@ -12,7 +12,7 @@ import { parseProjectRef } from './parse.ts';
 const NOW = Date.parse('2026-11-26T10:00:00Z');
 const opts = (o: Partial<ProviderOptions> = {}): ProviderOptions => ({
   provider: 'github', githubProject: 'https://github.com/orgs/octo-org/projects/3', githubField: 'Status', githubIterationField: 'Iteration',
-  githubToken: 'ghp_fake0000', githubHost: '', ghBin: 'gh', trelloBoard: '', trelloKey: '', trelloToken: '', linearTeam: '', linearKey: '', ...o,
+  githubToken: 'ghp_fake0000', githubHost: '', ghBin: 'gh', trelloBoard: '', trelloKey: '', trelloToken: '', linearTeam: '', linearKey: '', ...NO_GITLAB, ...o,
 });
 
 /** GitHub's GraphQL endpoint, paging with `after`. */

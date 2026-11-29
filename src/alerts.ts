@@ -7,7 +7,7 @@ import type { Alert } from '@kiosko/sdk';
 import { L } from './i18n.ts';
 import type { BoardData } from './types.ts';
 
-const SHORT: Record<string, string> = { github: 'GitHub', trello: 'Trello', linear: 'Linear' };
+const SHORT: Record<string, string> = { github: 'GitHub', gitlab: 'GitLab', trello: 'Trello', linear: 'Linear' };
 
 export function wipAlerts(data: BoardData | undefined, o: { alertWip: boolean }): Alert[] {
   if (!o.alertWip || !data || data.state !== 'ok') return [];

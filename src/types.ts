@@ -5,7 +5,7 @@
  * crosses to the screens' threads by copy.
  */
 
-export type ProviderId = 'github' | 'trello' | 'linear';
+export type ProviderId = 'github' | 'gitlab' | 'trello' | 'linear';
 
 /** One column (a Status option, a Trello list, a Linear workflow state), in board order. */
 export interface RawColumn {
@@ -13,8 +13,12 @@ export interface RawColumn {
   name: string;
   /** A WIP limit the provider itself keeps (Trello's list `softLimit`), if any. */
   limit?: number | null;
-  /** The provider says it is a "done" column (Linear's completed and canceled states). */
+  /** The provider says it is a "done" column (Linear's completed and canceled states, GitLab's Closed). */
   done?: boolean;
+  /** One of the provider's own lists with a name in every language (GitLab's Open and Closed). */
+  builtin?: 'open' | 'closed';
+  /** Cards counted here that the provider doesn't hand over one by one (GitLab's recently closed issues). */
+  count?: number;
 }
 
 export interface RawCard {
@@ -23,13 +27,17 @@ export interface RawCard {
   /** A short reference: `#412`, `web#412`, `ENG-42`. */
   ref?: string;
   url?: string;
-  /** The column it is in; '' for none (GitHub's "No Status"). */
+  /** The column it is in; '' for none (GitHub's "No Status"). With several, the one furthest along. */
   columnId: string;
+  /** Other columns it shows in too (a GitLab issue with two list labels is in both lists): counted there. */
+  alsoIn?: string[];
   /** Who it is assigned to: logins, usernames or names, as the provider has them. */
   assignees: string[];
   labels: string[];
   /** When it entered its column, epoch ms; null when the provider doesn't say. */
   enteredAt: number | null;
+  /** `enteredAt` is a stand-in (the card's last update), not when it entered its column. */
+  approx?: boolean;
   updatedAt: number | null;
 }
 
@@ -59,6 +67,8 @@ export interface RawBoard {
   truncated?: boolean;
   /** Board members, for the "people" choices. */
   people?: string[];
+  /** How the time in column was found (see `BoardData`). */
+  timeInColumn?: 'exact' | 'approx' | 'mixed';
 }
 
 export type WipLevel = 'none' | 'at' | 'warn' | 'alert';
@@ -71,6 +81,7 @@ export interface Column {
   limit: number | null;
   level: WipLevel;
   done: boolean;
+  builtin?: 'open' | 'closed';
   /** Since when it has been over its limit (epoch ms), while it is. */
   overSince?: number;
 }
@@ -81,10 +92,14 @@ export interface Card {
   title: string;
   ref?: string;
   column: string;
+  /** Its column is one of the provider's own (GitLab's Open). */
+  columnBuiltin?: 'open' | 'closed';
   assignees: string[];
   /** Days in its column (whole days), when known. */
   days: number | null;
   enteredAt: number | null;
+  /** The days are counted from its last update: "~8 d". */
+  approx?: boolean;
   blocked: boolean;
   /** In a column for at least `staleDays`. */
   stale: boolean;
@@ -118,6 +133,8 @@ export interface BoardData {
   cards: number;
   cycle: Cycle | null;
   truncated: boolean;
+  /** How the time in column was found, when the provider says (GitLab: label events, or the last update). */
+  timeInColumn?: 'exact' | 'approx' | 'mixed';
   /** Who "me" is for the Mine list, as matched. */
   people: string[];
   /** Everyone seen, labels seen: for the choices. */

@@ -92,7 +92,7 @@ export function computeBoard(
 ): Computed {
   const byId = new Map(raw.columns.map((c) => [c.id, c]));
   const counts = new Map<string, number>();
-  for (const card of raw.cards) counts.set(card.columnId, (counts.get(card.columnId) ?? 0) + 1);
+  for (const card of raw.cards) for (const id of new Set([card.columnId, ...(card.alsoIn ?? [])])) counts.set(id, (counts.get(id) ?? 0) + 1);
 
   const raws: RawColumn[] = [...raw.columns];
   // Cards in no column (GitHub's "No Status"), first, as GitHub shows them, when there are any.
@@ -106,9 +106,9 @@ export function computeBoard(
     const done = isDone(c, o.doneColumns);
     const own = userLimit(c, o.wipLimits);
     const limit = done ? null : own === undefined ? (c.limit && c.limit > 0 ? c.limit : null) : own;
-    const count = counts.get(c.id) ?? 0;
+    const count = (counts.get(c.id) ?? 0) + (c.count ?? 0);
     const level = wipLevel(count, limit, o.wipAlertExtra);
-    const col: Column = { id: c.id, name: c.name, count, limit, level, done };
+    const col: Column = { id: c.id, name: c.name, count, limit, level, done, ...(c.builtin ? { builtin: c.builtin } : {}) };
     if (level === 'warn' || level === 'alert') {
       const since = meta.prevOver?.get(c.id) ?? now;
       overSince.set(c.id, since);
@@ -124,16 +124,19 @@ export function computeBoard(
     const col = byId.get(rc.columnId);
     if (isDone(col, o.doneColumns)) continue;
     const columnName = col?.name ?? '';
-    const blocked = isBlocked(rc, columnName, o.blockedLabels);
+    const names = [columnName, ...(rc.alsoIn ?? []).map((id) => byId.get(id)?.name ?? '')];
+    const blocked = isBlocked(rc, '', o.blockedLabels) || names.some((n) => isBlocked({ labels: [] }, n, o.blockedLabels));
     const stale = isStale(rc.enteredAt, now, o.staleDays);
     const card: Card = {
       id: rc.id,
       title: rc.title,
       ...(rc.ref ? { ref: rc.ref } : {}),
       column: columnName,
+      ...(col?.builtin ? { columnBuiltin: col.builtin } : {}),
       assignees: rc.assignees,
       days: daysSince(rc.enteredAt, now),
       enteredAt: rc.enteredAt,
+      ...(rc.approx ? { approx: true } : {}),
       blocked,
       stale,
     };
@@ -171,6 +174,7 @@ export function computeBoard(
       knownPeople,
       knownLabels,
       staleDays: o.staleDays,
+      ...(raw.timeInColumn ? { timeInColumn: raw.timeInColumn } : {}),
       fetchedAt: now,
     },
   };

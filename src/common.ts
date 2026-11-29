@@ -1,6 +1,6 @@
 /** What the three widgets share: their source, colours, messages and a few drawing helpers. */
 import { drawEmpty, drawMore, moreLabel, type Graphics, type ListPlan, type RenderContext } from '@kiosko/sdk';
-import { NO_STATUS, NOT_SET_UP, READING, SET_UP_HINT } from './labels.ts';
+import { CLOSED, NO_STATUS, NOT_SET_UP, OPEN, READING, SET_UP_HINT } from './labels.ts';
 import { SOURCE_ID } from './source.ts';
 import type { BoardData, WipLevel } from './types.ts';
 
@@ -20,7 +20,9 @@ export function wipColor(ctx: Pick<Ctx, 'theme'>, level: WipLevel, fallback: str
   return level === 'alert' ? c.alert : level === 'warn' ? c.warn : fallback;
 }
 
-export const columnName = (ctx: Pick<Ctx, 't'>, name: string): string => name || ctx.t(NO_STATUS);
+/** A column's name as painted: GitLab's Open and Closed in the panel's language, GitHub's No Status too. */
+export const columnName = (ctx: Pick<Ctx, 't'>, name: string, builtin?: 'open' | 'closed'): string =>
+  builtin === 'open' ? ctx.t(OPEN) : builtin === 'closed' ? ctx.t(CLOSED) : name || ctx.t(NO_STATUS);
 
 /** Paints inside the box only, whatever happens. */
 export function clipped(g: Graphics, ctx: Ctx, paint: () => void): void {

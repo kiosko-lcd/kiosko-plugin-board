@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { PluginError } from '@kiosko/sdk';
 import { DEFAULT_DONE } from './board.ts';
-import { fakeFetch, type Route } from './fakes.ts';
+import { fakeFetch, type Route, NO_GITLAB } from './fakes.ts';
 import { fixture } from './fixtures.ts';
 import { BACKOFF_BASE_MS, BACKOFF_MAX_MS, nextBackoff, readBoard, resetState, type Deps, type Options } from './read.ts';
 
@@ -17,7 +17,7 @@ const MIN = 60_000;
 
 const options = (o: Partial<Options> = {}): Options => ({
   provider: 'github', githubProject: 'octo-org/3', githubField: 'Status', githubIterationField: 'Iteration', githubToken: 'ghp_fake', githubHost: '', ghBin: 'gh',
-  trelloBoard: '', trelloKey: '', trelloToken: '', linearTeam: '', linearKey: '',
+  trelloBoard: '', trelloKey: '', trelloToken: '', linearTeam: '', linearKey: '', ...NO_GITLAB,
   people: [], wipLimits: {}, wipAlertExtra: 2, doneColumns: DEFAULT_DONE, staleDays: 5, blockedLabels: ['blocked'], alertWip: false, ...o,
 });
 

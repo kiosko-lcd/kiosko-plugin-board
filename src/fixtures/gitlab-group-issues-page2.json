@@ -1,0 +1,259 @@
+[
+  {
+    "id": 90004,
+    "iid": 18,
+    "project_id": 813,
+    "title": "Upgrade to Postgres 17",
+    "description": "",
+    "state": "opened",
+    "created_at": "2026-11-02T09:00:00.000Z",
+    "updated_at": "2026-11-18T10:00:00.000Z",
+    "closed_at": null,
+    "closed_by": null,
+    "labels": [
+      "Doing",
+      "Blocked"
+    ],
+    "milestone": null,
+    "assignees": [
+      {
+        "id": 1001,
+        "username": "ana.garcia",
+        "name": "Ana García",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1001/avatar.png",
+        "web_url": "https://gitlab.com/ana.garcia"
+      },
+      {
+        "id": 1003,
+        "username": "mei",
+        "name": "Mei Lin",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1003/avatar.png",
+        "web_url": "https://gitlab.com/mei"
+      }
+    ],
+    "author": {
+      "id": 1001,
+      "username": "ana.garcia",
+      "name": "Ana García",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1001/avatar.png",
+      "web_url": "https://gitlab.com/ana.garcia"
+    },
+    "type": "ISSUE",
+    "assignee": {
+      "id": 1001,
+      "username": "ana.garcia",
+      "name": "Ana García",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1001/avatar.png",
+      "web_url": "https://gitlab.com/ana.garcia"
+    },
+    "user_notes_count": 0,
+    "merge_requests_count": 0,
+    "upvotes": 0,
+    "downvotes": 0,
+    "due_date": null,
+    "confidential": false,
+    "discussion_locked": null,
+    "issue_type": "issue",
+    "web_url": "https://gitlab.com/acme/api/-/issues/18",
+    "time_stats": {
+      "time_estimate": 0,
+      "total_time_spent": 0,
+      "human_time_estimate": null,
+      "human_total_time_spent": null
+    },
+    "task_completion_status": {
+      "count": 0,
+      "completed_count": 0
+    },
+    "weight": null,
+    "has_tasks": false,
+    "_links": {},
+    "references": {
+      "short": "#18",
+      "relative": "api#18",
+      "full": "acme/api#18"
+    },
+    "severity": "UNKNOWN",
+    "iteration": {
+      "id": 77,
+      "iid": 14,
+      "sequence": 14,
+      "group_id": 4711,
+      "title": null,
+      "description": null,
+      "state": 2,
+      "created_at": "2026-11-01T09:00:00.000Z",
+      "updated_at": "2026-11-01T09:00:00.000Z",
+      "start_date": "2026-11-23",
+      "due_date": "2026-12-06",
+      "web_url": "https://gitlab.com/groups/acme/-/iterations/77"
+    }
+  },
+  {
+    "id": 90005,
+    "iid": 43,
+    "project_id": 812,
+    "title": "Onboarding email copy",
+    "description": "",
+    "state": "opened",
+    "created_at": "2026-11-02T09:00:00.000Z",
+    "updated_at": "2026-11-10T10:00:00.000Z",
+    "closed_at": null,
+    "closed_by": null,
+    "labels": [],
+    "milestone": null,
+    "assignees": [
+      {
+        "id": 1001,
+        "username": "ana.garcia",
+        "name": "Ana García",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1001/avatar.png",
+        "web_url": "https://gitlab.com/ana.garcia"
+      }
+    ],
+    "author": {
+      "id": 1001,
+      "username": "ana.garcia",
+      "name": "Ana García",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1001/avatar.png",
+      "web_url": "https://gitlab.com/ana.garcia"
+    },
+    "type": "ISSUE",
+    "assignee": {
+      "id": 1001,
+      "username": "ana.garcia",
+      "name": "Ana García",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1001/avatar.png",
+      "web_url": "https://gitlab.com/ana.garcia"
+    },
+    "user_notes_count": 0,
+    "merge_requests_count": 0,
+    "upvotes": 0,
+    "downvotes": 0,
+    "due_date": null,
+    "confidential": false,
+    "discussion_locked": null,
+    "issue_type": "issue",
+    "web_url": "https://gitlab.com/acme/platform/web/-/issues/43",
+    "time_stats": {
+      "time_estimate": 0,
+      "total_time_spent": 0,
+      "human_time_estimate": null,
+      "human_total_time_spent": null
+    },
+    "task_completion_status": {
+      "count": 0,
+      "completed_count": 0
+    },
+    "weight": null,
+    "has_tasks": false,
+    "_links": {},
+    "references": {
+      "short": "#43",
+      "relative": "web#43",
+      "full": "acme/platform/web#43"
+    },
+    "severity": "UNKNOWN",
+    "iteration": null
+  },
+  {
+    "id": 90006,
+    "iid": 44,
+    "project_id": 812,
+    "title": "Release notes for 3.2",
+    "description": "",
+    "state": "opened",
+    "created_at": "2026-11-02T09:00:00.000Z",
+    "updated_at": "2026-11-20T10:00:00.000Z",
+    "closed_at": null,
+    "closed_by": null,
+    "labels": [],
+    "milestone": {
+      "id": 91,
+      "iid": 7,
+      "group_id": 4711,
+      "title": "Release 3.2",
+      "description": "",
+      "state": "active",
+      "created_at": "2026-11-01T09:00:00.000Z",
+      "updated_at": "2026-11-01T09:00:00.000Z",
+      "due_date": "2026-12-05",
+      "start_date": "2026-11-16",
+      "expired": false,
+      "web_url": "https://gitlab.com/groups/acme/-/milestones/7"
+    },
+    "assignees": [
+      {
+        "id": 1003,
+        "username": "mei",
+        "name": "Mei Lin",
+        "state": "active",
+        "locked": false,
+        "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1003/avatar.png",
+        "web_url": "https://gitlab.com/mei"
+      }
+    ],
+    "author": {
+      "id": 1001,
+      "username": "ana.garcia",
+      "name": "Ana García",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1001/avatar.png",
+      "web_url": "https://gitlab.com/ana.garcia"
+    },
+    "type": "ISSUE",
+    "assignee": {
+      "id": 1003,
+      "username": "mei",
+      "name": "Mei Lin",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1003/avatar.png",
+      "web_url": "https://gitlab.com/mei"
+    },
+    "user_notes_count": 0,
+    "merge_requests_count": 0,
+    "upvotes": 0,
+    "downvotes": 0,
+    "due_date": null,
+    "confidential": false,
+    "discussion_locked": null,
+    "issue_type": "issue",
+    "web_url": "https://gitlab.com/acme/platform/web/-/issues/44",
+    "time_stats": {
+      "time_estimate": 0,
+      "total_time_spent": 0,
+      "human_time_estimate": null,
+      "human_total_time_spent": null
+    },
+    "task_completion_status": {
+      "count": 0,
+      "completed_count": 0
+    },
+    "weight": null,
+    "has_tasks": false,
+    "_links": {},
+    "references": {
+      "short": "#44",
+      "relative": "web#44",
+      "full": "acme/platform/web#44"
+    },
+    "severity": "UNKNOWN",
+    "iteration": null
+  }
+]

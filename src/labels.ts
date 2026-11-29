@@ -2,6 +2,8 @@
 import { L } from './i18n.ts';
 
 export const NO_STATUS = L('No status', 'Sin estado', 'Ohne Status', '无状态', '無狀態');
+export const OPEN = L('Open', 'Abiertas', 'Offen', '未分类', '未分類');
+export const CLOSED = L('Closed', 'Cerradas', 'Geschlossen', '已关闭', '已關閉');
 export const READING = L('Reading the board…', 'Leyendo el tablero…', 'Board wird gelesen…', '正在读取看板…', '正在讀取看板…');
 export const NOT_SET_UP = L('No board set up', 'Sin tablero configurado', 'Kein Board eingerichtet', '尚未设置看板', '尚未設定看板');
 export const SET_UP_HINT = L('Choose one in Data sources', 'Elige uno en Fuentes de datos', 'Unter Datenquellen auswählen', '请在数据源中选择', '請在資料來源中選擇');

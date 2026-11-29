@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { HttpError, PluginError } from '@kiosko/sdk';
 import { computeBoard } from '../../board.ts';
-import { fakeFetch, readDeps, type Seen } from '../../fakes.ts';
+import { fakeFetch, readDeps, type Seen, NO_GITLAB } from '../../fakes.ts';
 import { fixture } from '../../fixtures.ts';
 import type { RawBoard } from '../../types.ts';
 import type { ProviderOptions } from '../provider.ts';
@@ -12,7 +12,7 @@ import { idTime, parseBoardRef, type TrelloCard } from './parse.ts';
 const NOW = Date.parse('2026-11-26T10:00:00Z');
 const opts = (o: Partial<ProviderOptions> = {}): ProviderOptions => ({
   provider: 'trello', githubProject: '', githubField: 'Status', githubIterationField: 'Iteration', githubToken: '', githubHost: '', ghBin: 'gh',
-  trelloBoard: 'https://trello.com/b/nC8QJJoZ/website-relaunch', trelloKey: 'fakekey123', trelloToken: 'ATTAfaketoken456', linearTeam: '', linearKey: '', ...o,
+  trelloBoard: 'https://trello.com/b/nC8QJJoZ/website-relaunch', trelloKey: 'fakekey123', trelloToken: 'ATTAfaketoken456', linearTeam: '', linearKey: '', ...NO_GITLAB, ...o,
 });
 
 const page1 = fixture<TrelloCard[]>('trello-cards-page1.json');

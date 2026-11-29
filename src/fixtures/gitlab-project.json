@@ -1,0 +1,11 @@
+{
+  "id": 812,
+  "description": "",
+  "name": "web",
+  "name_with_namespace": "Acme / Platform / web",
+  "path": "web",
+  "path_with_namespace": "acme/platform/web",
+  "created_at": "2024-03-01T09:00:00.000Z",
+  "default_branch": "main",
+  "web_url": "https://gitlab.com/acme/platform/web"
+}

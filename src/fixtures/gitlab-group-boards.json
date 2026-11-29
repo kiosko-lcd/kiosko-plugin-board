@@ -1,0 +1,59 @@
+[
+  {
+    "id": 301,
+    "name": "Development",
+    "hide_backlog_list": false,
+    "hide_closed_list": false,
+    "group": {
+      "id": 4711,
+      "name": "Acme",
+      "web_url": "https://gitlab.com/groups/acme"
+    },
+    "milestone": null,
+    "lists": [
+      {
+        "id": 11,
+        "label": {
+          "id": 501,
+          "name": "To Do",
+          "color": "#428BCA",
+          "description": null
+        },
+        "position": 0
+      },
+      {
+        "id": 12,
+        "label": {
+          "id": 502,
+          "name": "Doing",
+          "color": "#F0AD4E",
+          "description": null
+        },
+        "position": 1
+      },
+      {
+        "id": 13,
+        "label": {
+          "id": 503,
+          "name": "Review",
+          "color": "#5CB85C",
+          "description": null
+        },
+        "position": 2
+      }
+    ]
+  },
+  {
+    "id": 302,
+    "name": "Ops",
+    "hide_backlog_list": true,
+    "hide_closed_list": true,
+    "group": {
+      "id": 4711,
+      "name": "Acme",
+      "web_url": "https://gitlab.com/groups/acme"
+    },
+    "milestone": null,
+    "lists": []
+  }
+]

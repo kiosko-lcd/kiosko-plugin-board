@@ -38,7 +38,7 @@ export const boardOptions = t.object({
   showCycle: t.boolean({
     default: true,
     label: L('Show the sprint’s progress', 'Mostrar el avance del sprint', 'Fortschritt des Sprints zeigen', '显示冲刺进度', '顯示衝刺進度'),
-    help: L('GitHub’s current iteration, Linear’s active cycle.', 'La iteración actual de GitHub, el ciclo activo de Linear.', 'Die aktuelle Iteration bei GitHub, der aktive Zyklus bei Linear.', 'GitHub 的当前迭代、Linear 的活动周期。', 'GitHub 的目前迭代、Linear 的進行中週期。'),
+    help: L('GitHub’s and GitLab’s current iteration (else GitLab’s milestone under way), Linear’s active cycle.', 'La iteración actual de GitHub y de GitLab (si no, el hito en curso de GitLab), el ciclo activo de Linear.', 'Die aktuelle Iteration bei GitHub und GitLab (sonst der laufende Meilenstein bei GitLab), der aktive Zyklus bei Linear.', 'GitHub 和 GitLab 的当前迭代（否则为 GitLab 进行中的里程碑）、Linear 的活动周期。', 'GitHub 和 GitLab 的目前迭代（否則為 GitLab 進行中的里程碑）、Linear 的進行中週期。'),
   }),
 });
 
@@ -112,7 +112,7 @@ function drawRows(g: Graphics, ctx: Ctx, cols: Column[], cycle: Cycle | null, sc
     kit.drawTracked(g, count, right - lw, base, fCount);
     const cw = kit.measureTracked(g, count, fCount) + lw;
     const fName = { size, family: theme.fonts.sans, color: col.done ? c.inkDim : c.ink };
-    kit.drawTracked(g, kit.truncate(g, columnName(ctx, col.name), Math.max(0, box.w - cw - size * 0.6), fName), box.x, base, fName);
+    kit.drawTracked(g, kit.truncate(g, columnName(ctx, col.name, col.builtin), Math.max(0, box.w - cw - size * 0.6), fName), box.x, base, fName);
     if (barH) drawBar(g, ctx, box.x, y0 + size * 1.35, box.w, barH, col.count, scale, col.done ? c.inkFaint : wipColor(ctx, col.level, c.inkDim), col.limit);
   });
   if (cycle) {
@@ -157,14 +157,14 @@ function drawCells(g: Graphics, ctx: Ctx, cols: Column[], cycle: Cycle | null, s
     }
     const base = box.y + nameSize * 1.35 + (room + size * 0.72) / 2;
     const vw = kit.drawTracked(g, value, x, base, { size, family: theme.fonts.sansBold, color: valueColor });
-    if (after && vw + aw <= cw) kit.drawTracked(g, after, x + vw + 2, base, fAfter);
+    if (after && vw + 2 + aw <= cw) kit.drawTracked(g, after, x + vw + 2, base, fAfter);
     if (barH) bar();
     return x;
   };
   cols.forEach((col, i) => {
     const { count, limit } = countText(col);
     const x = box.x + i * (cw + gap);
-    cell(i, columnName(ctx, col.name), col.done ? c.inkDim : c.inkDim, count, col.done ? c.inkDim : wipColor(ctx, col.level, c.ink), limit, () =>
+    cell(i, columnName(ctx, col.name, col.builtin), col.done ? c.inkDim : c.inkDim, count, col.done ? c.inkDim : wipColor(ctx, col.level, c.ink), limit, () =>
       drawBar(g, ctx, x, box.y + H - barH - 2, cw, barH, col.count, scale, col.done ? c.inkFaint : wipColor(ctx, col.level, c.inkDim), col.limit),
     );
   });
@@ -188,7 +188,7 @@ function drawCounts(g: Graphics, ctx: Ctx, cols: Column[], cycle: Cycle | null):
   const c = theme.colors;
   const chipOf = (col: Column): Chip => {
     const { count, limit } = countText(col);
-    return { name: columnName(ctx, col.name), value: count, after: limit, color: col.done ? c.inkDim : wipColor(ctx, col.level, c.ink) };
+    return { name: columnName(ctx, col.name, col.builtin), value: count, after: limit, color: col.done ? c.inkDim : wipColor(ctx, col.level, c.ink) };
   };
   const all = cols.map(chipOf);
   const cycleChip: Chip[] = cycle ? [{ name: cycle.name, value: cycleWords(ctx, cycle).pct, after: '', color: c.ink }] : [];
@@ -274,11 +274,11 @@ export const board = defineWidget({
   id: 'board',
   name: L('Board', 'Tablero', 'Board', '看板', '看板'),
   description: L(
-    'Cards per column of your kanban board, as bars or counts, against each column’s WIP limit: amber over it, red far over it. The sprint’s progress at the end, where the board has one.',
-    'Las tarjetas por columna de tu tablero kanban, en barras o cifras, frente al límite WIP de cada columna: ámbar por encima, rojo muy por encima. Al final, el avance del sprint, si el tablero lo tiene.',
-    'Karten je Spalte deines Kanban-Boards, als Balken oder Zahlen, gegen das WIP-Limit jeder Spalte: gelb darüber, rot weit darüber. Am Ende der Fortschritt des Sprints, wenn das Board einen hat.',
-    '看板中每列的卡片数，以条形或数字显示，并与各列的 WIP 上限对比：超出为琥珀色，远超为红色。看板有冲刺时，末尾显示其进度。',
-    '看板中每欄的卡片數，以長條或數字顯示，並與各欄的 WIP 上限對比：超出為琥珀色，遠超為紅色。看板有衝刺時，末尾顯示其進度。',
+    'Cards per column of your kanban board (GitHub, GitLab, Trello, Linear), as bars or counts, against each column’s WIP limit: amber over it, red far over it. The sprint’s progress at the end, where the board has one.',
+    'Las tarjetas por columna de tu tablero kanban (GitHub, GitLab, Trello, Linear), en barras o cifras, frente al límite WIP de cada columna: ámbar por encima, rojo muy por encima. Al final, el avance del sprint, si el tablero lo tiene.',
+    'Karten je Spalte deines Kanban-Boards (GitHub, GitLab, Trello, Linear), als Balken oder Zahlen, gegen das WIP-Limit jeder Spalte: gelb darüber, rot weit darüber. Am Ende der Fortschritt des Sprints, wenn das Board einen hat.',
+    '看板（GitHub、GitLab、Trello、Linear）中每列的卡片数，以条形或数字显示，并与各列的 WIP 上限对比：超出为琥珀色，远超为红色。看板有冲刺时，末尾显示其进度。',
+    '看板（GitHub、GitLab、Trello、Linear）中每欄的卡片數，以長條或數字顯示，並與各欄的 WIP 上限對比：超出為琥珀色，遠超為紅色。看板有衝刺時，末尾顯示其進度。',
   ),
   icon: 'square-kanban',
   category: 'productivity',

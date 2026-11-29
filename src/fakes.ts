@@ -32,3 +32,6 @@ export function fakeFetch(route: Route): { fetch: typeof fetch; seen: Seen[] } {
 export function readDeps(f: typeof fetch, now: number, o: Partial<ReadDeps> = {}): ReadDeps {
   return { http: createHttp({ fetch: f, now: () => now }), fetch: f, exec: async () => '', now, memo: new Map(), ...o };
 }
+
+/** GitLab's options as they are with none set (the other providers' tests). */
+export const NO_GITLAB = { gitlabGroup: '', gitlabKind: 'auto' as const, gitlabBoard: '', gitlabToken: '', gitlabHost: '', glabBin: 'glab', gitlabClosedDays: 14, gitlabTimeInColumn: 'events' as const };

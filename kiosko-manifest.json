@@ -11,11 +11,11 @@
   },
   "version": "0.1.0",
   "description": {
-    "en": "Your kanban board at a glance: cards per column with work-in-progress limits (amber over, red far over), what is assigned to you, and what is blocked or stuck in a column, with the sprint’s progress. GitHub Projects, Trello or Linear; one profile per board.",
-    "es": "Tu tablero kanban de un vistazo: tarjetas por columna con límites de trabajo en curso (ámbar por encima, rojo muy por encima), lo que tienes asignado y lo bloqueado o estancado en una columna, con el avance del sprint. GitHub Projects, Trello o Linear; un perfil por tablero.",
-    "de": "Dein Kanban-Board auf einen Blick: Karten je Spalte mit WIP-Limits (gelb darüber, rot weit darüber), was dir zugewiesen ist und was blockiert ist oder in einer Spalte liegen bleibt, mit dem Fortschritt des Sprints. GitHub Projects, Trello oder Linear; ein Profil je Board.",
-    "zh-Hans": "一眼看清你的看板：每列卡片数及在制品（WIP）上限（超出为琥珀色，远超为红色）、分配给你的卡片、受阻或在某列停滞的卡片，以及冲刺进度。支持 GitHub Projects、Trello 和 Linear；每个看板一个配置文件。",
-    "zh-Hant": "一眼看清你的看板：每欄卡片數及在製品（WIP）上限（超出為琥珀色，遠超為紅色）、指派給你的卡片、受阻或在某欄停滯的卡片，以及衝刺進度。支援 GitHub Projects、Trello 和 Linear；每個看板一個設定檔。"
+    "en": "Your kanban board at a glance: cards per column with work-in-progress limits (amber over, red far over), what is assigned to you, and what is blocked or stuck in a column, with the sprint’s progress. GitHub Projects, GitLab issue boards (a group’s or a project’s, gitlab.com or self-managed), Trello or Linear; one profile per board.",
+    "es": "Tu tablero kanban de un vistazo: tarjetas por columna con límites de trabajo en curso (ámbar por encima, rojo muy por encima), lo que tienes asignado y lo bloqueado o estancado en una columna, con el avance del sprint. GitHub Projects, tableros de incidencias de GitLab (de un grupo o un proyecto, gitlab.com o propio), Trello o Linear; un perfil por tablero.",
+    "de": "Dein Kanban-Board auf einen Blick: Karten je Spalte mit WIP-Limits (gelb darüber, rot weit darüber), was dir zugewiesen ist und was blockiert ist oder in einer Spalte liegen bleibt, mit dem Fortschritt des Sprints. GitHub Projects, GitLab-Issue-Boards (einer Gruppe oder eines Projekts, gitlab.com oder selbst verwaltet), Trello oder Linear; ein Profil je Board.",
+    "zh-Hans": "一眼看清你的看板：每列卡片数及在制品（WIP）上限（超出为琥珀色，远超为红色）、分配给你的卡片、受阻或在某列停滞的卡片，以及冲刺进度。支持 GitHub Projects、GitLab 议题看板（群组或项目，gitlab.com 或自管实例）、Trello 和 Linear；每个看板一个配置文件。",
+    "zh-Hant": "一眼看清你的看板：每欄卡片數及在製品（WIP）上限（超出為琥珀色，遠超為紅色）、指派給你的卡片、受阻或在某欄停滯的卡片，以及衝刺進度。支援 GitHub Projects、GitLab 議題看板（群組或專案，gitlab.com 或自管執行個體）、Trello 和 Linear；每個看板一個設定檔。"
   },
   "author": "Loksly",
   "license": "MIT",
@@ -52,12 +52,14 @@
   "permissions": {
     "network": [
       "api.github.com",
+      "gitlab.com",
       "api.trello.com",
       "api.linear.app",
       "user"
     ],
     "exec": [
-      "gh"
+      "gh",
+      "glab"
     ]
   },
   "riskyOptions": [
@@ -75,6 +77,25 @@
     },
     {
       "path": "board/board: ghBin",
+      "risk": [
+        "exec"
+      ],
+      "secret": false
+    },
+    {
+      "path": "board/board: gitlabToken",
+      "risk": [],
+      "secret": true
+    },
+    {
+      "path": "board/board: gitlabHost",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "board/board: glabBin",
       "risk": [
         "exec"
       ],
@@ -109,11 +130,11 @@
         "zh-Hant": "看板"
       },
       "description": {
-        "en": "Cards per column of your kanban board, as bars or counts, against each column’s WIP limit: amber over it, red far over it. The sprint’s progress at the end, where the board has one.",
-        "es": "Las tarjetas por columna de tu tablero kanban, en barras o cifras, frente al límite WIP de cada columna: ámbar por encima, rojo muy por encima. Al final, el avance del sprint, si el tablero lo tiene.",
-        "de": "Karten je Spalte deines Kanban-Boards, als Balken oder Zahlen, gegen das WIP-Limit jeder Spalte: gelb darüber, rot weit darüber. Am Ende der Fortschritt des Sprints, wenn das Board einen hat.",
-        "zh-Hans": "看板中每列的卡片数，以条形或数字显示，并与各列的 WIP 上限对比：超出为琥珀色，远超为红色。看板有冲刺时，末尾显示其进度。",
-        "zh-Hant": "看板中每欄的卡片數，以長條或數字顯示，並與各欄的 WIP 上限對比：超出為琥珀色，遠超為紅色。看板有衝刺時，末尾顯示其進度。"
+        "en": "Cards per column of your kanban board (GitHub, GitLab, Trello, Linear), as bars or counts, against each column’s WIP limit: amber over it, red far over it. The sprint’s progress at the end, where the board has one.",
+        "es": "Las tarjetas por columna de tu tablero kanban (GitHub, GitLab, Trello, Linear), en barras o cifras, frente al límite WIP de cada columna: ámbar por encima, rojo muy por encima. Al final, el avance del sprint, si el tablero lo tiene.",
+        "de": "Karten je Spalte deines Kanban-Boards (GitHub, GitLab, Trello, Linear), als Balken oder Zahlen, gegen das WIP-Limit jeder Spalte: gelb darüber, rot weit darüber. Am Ende der Fortschritt des Sprints, wenn das Board einen hat.",
+        "zh-Hans": "看板（GitHub、GitLab、Trello、Linear）中每列的卡片数，以条形或数字显示，并与各列的 WIP 上限对比：超出为琥珀色，远超为红色。看板有冲刺时，末尾显示其进度。",
+        "zh-Hant": "看板（GitHub、GitLab、Trello、Linear）中每欄的卡片數，以長條或數字顯示，並與各欄的 WIP 上限對比：超出為琥珀色，遠超為紅色。看板有衝刺時，末尾顯示其進度。"
       },
       "icon": "square-kanban",
       "category": "productivity",
@@ -239,7 +260,7 @@
           },
           "showCycle": {
             "title": "Show the sprint’s progress",
-            "description": "GitHub’s current iteration, Linear’s active cycle.",
+            "description": "GitHub’s and GitLab’s current iteration (else GitLab’s milestone under way), Linear’s active cycle.",
             "default": true,
             "x-ui": {
               "label": {
@@ -250,11 +271,11 @@
                 "zh-Hant": "顯示衝刺進度"
               },
               "help": {
-                "en": "GitHub’s current iteration, Linear’s active cycle.",
-                "es": "La iteración actual de GitHub, el ciclo activo de Linear.",
-                "de": "Die aktuelle Iteration bei GitHub, der aktive Zyklus bei Linear.",
-                "zh-Hans": "GitHub 的当前迭代、Linear 的活动周期。",
-                "zh-Hant": "GitHub 的目前迭代、Linear 的進行中週期。"
+                "en": "GitHub’s and GitLab’s current iteration (else GitLab’s milestone under way), Linear’s active cycle.",
+                "es": "La iteración actual de GitHub y de GitLab (si no, el hito en curso de GitLab), el ciclo activo de Linear.",
+                "de": "Die aktuelle Iteration bei GitHub und GitLab (sonst der laufende Meilenstein bei GitLab), der aktive Zyklus bei Linear.",
+                "zh-Hans": "GitHub 和 GitLab 的当前迭代（否则为 GitLab 进行中的里程碑）、Linear 的活动周期。",
+                "zh-Hant": "GitHub 和 GitLab 的目前迭代（否則為 GitLab 進行中的里程碑）、Linear 的進行中週期。"
               }
             },
             "type": "boolean"
@@ -534,11 +555,11 @@
         "zh-Hant": "看板"
       },
       "description": {
-        "en": "One kanban board: a GitHub project, a Trello board or a Linear team. Cards per column against their WIP limits, the ones assigned to you and the ones blocked or stuck in a column, and the sprint’s progress. Read every 3 minutes, backing off when the provider asks. Profiles: one per board.",
-        "es": "Un tablero kanban: un proyecto de GitHub, un tablero de Trello o un equipo de Linear. Tarjetas por columna frente a sus límites WIP, las asignadas a ti y las bloqueadas o estancadas en una columna, y el avance del sprint. Se lee cada 3 minutos, y espera más si el proveedor lo pide. Perfiles: uno por tablero.",
-        "de": "Ein Kanban-Board: ein GitHub-Projekt, ein Trello-Board oder ein Linear-Team. Karten je Spalte gegen ihre WIP-Limits, die dir zugewiesenen und die blockierten oder in einer Spalte liegen gebliebenen, und der Fortschritt des Sprints. Alle 3 Minuten gelesen, mit längeren Pausen, wenn der Anbieter darum bittet. Profile: eines je Board.",
-        "zh-Hans": "一个看板：GitHub 项目、Trello 看板或 Linear 团队。每列卡片数与其 WIP 上限对比、分配给你的卡片、受阻或在某列停滞的卡片，以及冲刺进度。每 3 分钟读取一次，服务方要求时会延后。配置文件：每个看板一个。",
-        "zh-Hant": "一個看板：GitHub 專案、Trello 看板或 Linear 團隊。每欄卡片數與其 WIP 上限對比、指派給你的卡片、受阻或在某欄停滯的卡片，以及衝刺進度。每 3 分鐘讀取一次，服務方要求時會延後。設定檔：每個看板一個。"
+        "en": "One kanban board: a GitHub project, a GitLab issue board (of a group or a project), a Trello board or a Linear team. Cards per column against their WIP limits, the ones assigned to you and the ones blocked or stuck in a column, and the sprint’s progress. Read every 3 minutes, backing off when the provider asks. Profiles: one per board.",
+        "es": "Un tablero kanban: un proyecto de GitHub, un tablero de incidencias de GitLab (de un grupo o un proyecto), un tablero de Trello o un equipo de Linear. Tarjetas por columna frente a sus límites WIP, las asignadas a ti y las bloqueadas o estancadas en una columna, y el avance del sprint. Se lee cada 3 minutos, y espera más si el proveedor lo pide. Perfiles: uno por tablero.",
+        "de": "Ein Kanban-Board: ein GitHub-Projekt, ein GitLab-Issue-Board (einer Gruppe oder eines Projekts), ein Trello-Board oder ein Linear-Team. Karten je Spalte gegen ihre WIP-Limits, die dir zugewiesenen und die blockierten oder in einer Spalte liegen gebliebenen, und der Fortschritt des Sprints. Alle 3 Minuten gelesen, mit längeren Pausen, wenn der Anbieter darum bittet. Profile: eines je Board.",
+        "zh-Hans": "一个看板：GitHub 项目、GitLab 议题看板（群组或项目）、Trello 看板或 Linear 团队。每列卡片数与其 WIP 上限对比、分配给你的卡片、受阻或在某列停滞的卡片，以及冲刺进度。每 3 分钟读取一次，服务方要求时会延后。配置文件：每个看板一个。",
+        "zh-Hant": "一個看板：GitHub 專案、GitLab 議題看板（群組或專案）、Trello 看板或 Linear 團隊。每欄卡片數與其 WIP 上限對比、指派給你的卡片、受阻或在某欄停滯的卡片，以及衝刺進度。每 3 分鐘讀取一次，服務方要求時會延後。設定檔：每個看板一個。"
       },
       "polled": true,
       "intervalMs": 180000,
@@ -552,6 +573,14 @@
           "githubIterationField": "Iteration",
           "githubHost": "",
           "ghBin": "gh",
+          "gitlabGroup": "",
+          "gitlabToken": "",
+          "gitlabBoard": "",
+          "gitlabHost": "",
+          "gitlabKind": "auto",
+          "gitlabClosedDays": 14,
+          "gitlabTimeInColumn": "events",
+          "glabBin": "glab",
           "trelloBoard": "",
           "trelloKey": "",
           "trelloToken": "",
@@ -604,6 +633,13 @@
                   "zh-Hans": "GitHub Projects",
                   "zh-Hant": "GitHub Projects"
                 },
+                "gitlab": {
+                  "en": "GitLab issue boards",
+                  "es": "Tableros de incidencias de GitLab",
+                  "de": "GitLab-Issue-Boards",
+                  "zh-Hans": "GitLab 议题看板",
+                  "zh-Hant": "GitLab 議題看板"
+                },
                 "trello": {
                   "en": "Trello",
                   "es": "Trello",
@@ -623,6 +659,7 @@
             "type": "string",
             "enum": [
               "github",
+              "gitlab",
               "trello",
               "linear"
             ]
@@ -755,6 +792,228 @@
                 "de": "gh-Befehl",
                 "zh-Hans": "gh 命令",
                 "zh-Hant": "gh 指令"
+              },
+              "advanced": true,
+              "format": "path"
+            },
+            "x-risk": "exec",
+            "type": "string"
+          },
+          "gitlabGroup": {
+            "title": "GitLab group or project",
+            "description": "Its path (acme, acme/platform, acme/platform/web) or a board’s address. A group’s board shows the issues of its subgroups too.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "GitLab group or project",
+                "es": "Grupo o proyecto de GitLab",
+                "de": "GitLab-Gruppe oder -Projekt",
+                "zh-Hans": "GitLab 群组或项目",
+                "zh-Hant": "GitLab 群組或專案"
+              },
+              "help": {
+                "en": "Its path (acme, acme/platform, acme/platform/web) or a board’s address. A group’s board shows the issues of its subgroups too.",
+                "es": "Su ruta (acme, acme/plataforma, acme/plataforma/web) o la dirección de un tablero. El tablero de un grupo muestra también las incidencias de sus subgrupos.",
+                "de": "Sein Pfad (acme, acme/plattform, acme/plattform/web) oder die Adresse eines Boards. Das Board einer Gruppe zeigt auch die Issues ihrer Untergruppen.",
+                "zh-Hans": "路径（acme、acme/platform、acme/platform/web）或看板地址。群组看板也会显示其子群组的议题。",
+                "zh-Hant": "路徑（acme、acme/platform、acme/platform/web）或看板位址。群組看板也會顯示其子群組的議題。"
+              },
+              "placeholder": "acme/platform"
+            },
+            "type": "string"
+          },
+          "gitlabToken": {
+            "title": "GitLab token",
+            "description": "A personal, group or project access token with read_api. Empty: glab’s login for the host. Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "GitLab token",
+                "es": "Token de GitLab",
+                "de": "GitLab-Token",
+                "zh-Hans": "GitLab 令牌",
+                "zh-Hant": "GitLab 權杖"
+              },
+              "help": {
+                "en": "A personal, group or project access token with read_api. Empty: glab’s login for the host.",
+                "es": "Un token de acceso personal, de grupo o de proyecto con read_api. Vacío: la sesión de glab para ese host.",
+                "de": "Ein persönliches, Gruppen- oder Projekt-Zugriffstoken mit read_api. Leer: die Anmeldung von glab für den Host.",
+                "zh-Hans": "具有 read_api 权限的个人、群组或项目访问令牌。留空：使用 glab 在该主机上的登录。",
+                "zh-Hant": "具有 read_api 權限的個人、群組或專案存取權杖。留空：使用 glab 在該主機上的登入。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "gitlabBoard": {
+            "title": "GitLab board",
+            "description": "Its name or id. Empty: the first.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "GitLab board",
+                "es": "Tablero de GitLab",
+                "de": "GitLab-Board",
+                "zh-Hans": "GitLab 看板",
+                "zh-Hant": "GitLab 看板"
+              },
+              "help": {
+                "en": "Its name or id. Empty: the first.",
+                "es": "Su nombre o id. Vacío: el primero.",
+                "de": "Sein Name oder seine ID. Leer: das erste.",
+                "zh-Hans": "名称或 ID。留空：第一个。",
+                "zh-Hant": "名稱或 ID。留空：第一個。"
+              }
+            },
+            "type": "string"
+          },
+          "gitlabHost": {
+            "title": "GitLab host",
+            "description": "Empty: gitlab.com. A self-managed GitLab’s host otherwise (gitlab.example.com).",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "GitLab host",
+                "es": "Host de GitLab",
+                "de": "GitLab-Host",
+                "zh-Hans": "GitLab 主机",
+                "zh-Hant": "GitLab 主機"
+              },
+              "help": {
+                "en": "Empty: gitlab.com. A self-managed GitLab’s host otherwise (gitlab.example.com).",
+                "es": "Vacío: gitlab.com. Si no, el host de tu GitLab propio (gitlab.example.com).",
+                "de": "Leer: gitlab.com. Sonst der Host einer selbst verwalteten GitLab-Instanz (gitlab.example.com).",
+                "zh-Hans": "留空：gitlab.com。否则填写自管 GitLab 的主机（gitlab.example.com）。",
+                "zh-Hant": "留空：gitlab.com。否則填寫自管 GitLab 的主機（gitlab.example.com）。"
+              },
+              "placeholder": "gitlab.com"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "gitlabKind": {
+            "title": "The path is a",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "The path is a",
+                "es": "La ruta es un",
+                "de": "Der Pfad ist",
+                "zh-Hans": "路径是",
+                "zh-Hant": "路徑是"
+              },
+              "advanced": true,
+              "labels": {
+                "auto": {
+                  "en": "Find out",
+                  "es": "Averiguarlo",
+                  "de": "Selbst ermitteln",
+                  "zh-Hans": "自动判断",
+                  "zh-Hant": "自動判斷"
+                },
+                "group": {
+                  "en": "Group",
+                  "es": "Grupo",
+                  "de": "Gruppe",
+                  "zh-Hans": "群组",
+                  "zh-Hant": "群組"
+                },
+                "project": {
+                  "en": "Project",
+                  "es": "Proyecto",
+                  "de": "Projekt",
+                  "zh-Hans": "项目",
+                  "zh-Hant": "專案"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "group",
+              "project"
+            ]
+          },
+          "gitlabClosedDays": {
+            "title": "Closed list: issues closed in the last",
+            "description": "Counted only. 0: no Closed column.",
+            "default": 14,
+            "x-ui": {
+              "label": {
+                "en": "Closed list: issues closed in the last",
+                "es": "Lista Closed: incidencias cerradas en los últimos",
+                "de": "Liste Closed: Issues, geschlossen in den letzten",
+                "zh-Hans": "Closed 列表：最近关闭的议题（天）",
+                "zh-Hant": "Closed 清單：最近關閉的議題（天）"
+              },
+              "help": {
+                "en": "Counted only. 0: no Closed column.",
+                "es": "Solo se cuentan. 0: sin columna Closed.",
+                "de": "Nur gezählt. 0: keine Spalte Closed.",
+                "zh-Hans": "仅计数。0：不显示 Closed 列。",
+                "zh-Hant": "僅計數。0：不顯示 Closed 欄。"
+              },
+              "advanced": true,
+              "unit": "d"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 365
+          },
+          "gitlabTimeInColumn": {
+            "title": "GitLab: time in a list from",
+            "description": "Label events: when the list’s label was added (a few requests a read, kept until the issue changes). Last update: no extra requests, shown with ~.",
+            "default": "events",
+            "x-ui": {
+              "label": {
+                "en": "GitLab: time in a list from",
+                "es": "GitLab: tiempo en una lista según",
+                "de": "GitLab: Zeit in einer Liste aus",
+                "zh-Hans": "GitLab：列表停留时间依据",
+                "zh-Hant": "GitLab：清單停留時間依據"
+              },
+              "help": {
+                "en": "Label events: when the list’s label was added (a few requests a read, kept until the issue changes). Last update: no extra requests, shown with ~.",
+                "es": "Eventos de etiqueta: cuándo se puso la etiqueta de la lista (unas pocas peticiones por lectura, guardadas hasta que cambie la incidencia). Última actualización: sin peticiones de más, se muestra con ~.",
+                "de": "Label-Ereignisse: wann das Label der Liste gesetzt wurde (wenige Anfragen pro Lesen, gemerkt, bis sich das Issue ändert). Letzte Änderung: keine zusätzlichen Anfragen, mit ~ gezeigt.",
+                "zh-Hans": "标签事件：列表标签被添加的时间（每次读取少量请求，议题变更前一直缓存）。最后更新：不增加请求，以 ~ 标示。",
+                "zh-Hant": "標籤事件：清單標籤被加上的時間（每次讀取少量請求，議題變更前一直快取）。最後更新：不增加請求，以 ~ 標示。"
+              },
+              "advanced": true,
+              "labels": {
+                "events": {
+                  "en": "Label events",
+                  "es": "Eventos de etiqueta",
+                  "de": "Label-Ereignisse",
+                  "zh-Hans": "标签事件",
+                  "zh-Hant": "標籤事件"
+                },
+                "updated": {
+                  "en": "Last update",
+                  "es": "Última actualización",
+                  "de": "Letzte Änderung",
+                  "zh-Hans": "最后更新",
+                  "zh-Hant": "最後更新"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "events",
+              "updated"
+            ]
+          },
+          "glabBin": {
+            "title": "glab command",
+            "default": "glab",
+            "x-ui": {
+              "label": {
+                "en": "glab command",
+                "es": "Comando glab",
+                "de": "glab-Befehl",
+                "zh-Hans": "glab 命令",
+                "zh-Hant": "glab 指令"
               },
               "advanced": true,
               "format": "path"
@@ -921,7 +1180,7 @@
           },
           "wipLimits": {
             "title": "Work-in-progress limits",
-            "description": "Most cards each column should hold. Over it: amber. Trello lists’ own limits count when a column isn’t here; 0 removes one.",
+            "description": "Most cards each column should hold. Over it: amber. A GitLab list’s own limit (max issues) or a Trello list’s counts when a column isn’t here; 0 removes one.",
             "default": {},
             "x-ui": {
               "label": {
@@ -932,11 +1191,11 @@
                 "zh-Hant": "在製品（WIP）上限"
               },
               "help": {
-                "en": "Most cards each column should hold. Over it: amber. Trello lists’ own limits count when a column isn’t here; 0 removes one.",
-                "es": "Cuántas tarjetas debería tener como mucho cada columna. Por encima: ámbar. Si una columna no está aquí cuenta el límite de la propia lista de Trello; 0 lo quita.",
-                "de": "Höchstzahl an Karten je Spalte. Darüber: gelb. Fehlt eine Spalte hier, gilt das Limit der Trello-Liste selbst; 0 entfernt es.",
-                "zh-Hans": "每列最多应有的卡片数。超过：琥珀色。未在此设置的列使用 Trello 列表自身的上限；0 表示取消。",
-                "zh-Hant": "每欄最多應有的卡片數。超過：琥珀色。未在此設定的欄使用 Trello 清單本身的上限；0 表示取消。"
+                "en": "Most cards each column should hold. Over it: amber. A GitLab list’s own limit (max issues) or a Trello list’s counts when a column isn’t here; 0 removes one.",
+                "es": "Cuántas tarjetas debería tener como mucho cada columna. Por encima: ámbar. Si una columna no está aquí cuenta el límite de la propia lista de GitLab (máximo de incidencias) o de Trello; 0 lo quita.",
+                "de": "Höchstzahl an Karten je Spalte. Darüber: gelb. Fehlt eine Spalte hier, gilt das Limit der GitLab-Liste (maximale Issues) oder der Trello-Liste selbst; 0 entfernt es.",
+                "zh-Hans": "每列最多应有的卡片数。超过：琥珀色。未在此设置的列使用 GitLab 列表（最大议题数）或 Trello 列表自身的上限；0 表示取消。",
+                "zh-Hant": "每欄最多應有的卡片數。超過：琥珀色。未在此設定的欄使用 GitLab 清單（最大議題數）或 Trello 清單本身的上限；0 表示取消。"
               },
               "keyChoices": {
                 "source": "board/board",

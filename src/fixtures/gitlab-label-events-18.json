@@ -1,0 +1,46 @@
+[
+  {
+    "id": 8,
+    "user": {
+      "id": 1001,
+      "username": "ana.garcia",
+      "name": "Ana García",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1001/avatar.png",
+      "web_url": "https://gitlab.com/ana.garcia"
+    },
+    "created_at": "2026-11-05T09:00:00.000Z",
+    "resource_type": "Issue",
+    "resource_id": 90004,
+    "label": {
+      "id": 502,
+      "name": "Doing",
+      "color": "#F0AD4E",
+      "description": null
+    },
+    "action": "add"
+  },
+  {
+    "id": 9,
+    "user": {
+      "id": 1001,
+      "username": "ana.garcia",
+      "name": "Ana García",
+      "state": "active",
+      "locked": false,
+      "avatar_url": "https://gitlab.com/uploads/-/system/user/avatar/1001/avatar.png",
+      "web_url": "https://gitlab.com/ana.garcia"
+    },
+    "created_at": "2026-11-18T10:00:00.000Z",
+    "resource_type": "Issue",
+    "resource_id": 90004,
+    "label": {
+      "id": 504,
+      "name": "Blocked",
+      "color": "#F0AD4E",
+      "description": null
+    },
+    "action": "add"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 91,
+    "iid": 7,
+    "group_id": 4711,
+    "title": "Release 3.2",
+    "description": "",
+    "state": "active",
+    "created_at": "2026-11-01T09:00:00.000Z",
+    "updated_at": "2026-11-01T09:00:00.000Z",
+    "due_date": "2026-12-05",
+    "start_date": "2026-11-16",
+    "expired": false,
+    "web_url": "https://gitlab.com/groups/acme/-/milestones/7"
+  },
+  {
+    "id": 92,
+    "iid": 8,
+    "group_id": 4711,
+    "title": "Release 3.3",
+    "description": "",
+    "state": "active",
+    "created_at": "2026-11-01T09:00:00.000Z",
+    "updated_at": "2026-11-01T09:00:00.000Z",
+    "due_date": "2026-12-19",
+    "start_date": "2026-12-07",
+    "expired": false,
+    "web_url": "https://gitlab.com/groups/acme/-/milestones/7"
+  }
+]

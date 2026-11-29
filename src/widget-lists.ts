@@ -87,7 +87,8 @@ function drawColumn(g: Graphics, ctx0: Ctx, box: Ctx['box'], opts: { rows?: numb
 }
 
 const join = (parts: (string | undefined | null | false)[]) => parts.filter(Boolean).join(' · ');
-const daysText = (ctx: Ctx, c: Card) => (c.days === null ? '' : fill(ctx.t(DAYS), { n: c.days }));
+/** "8 d", or "~8 d" when counted from its last update rather than from when it entered the column. */
+const daysText = (ctx: Ctx, c: Card) => (c.days === null ? '' : `${c.approx ? '~' : ''}${fill(ctx.t(DAYS), { n: c.days })}`);
 
 export const mine = defineWidget({
   id: 'mine',
@@ -116,7 +117,7 @@ export const mine = defineWidget({
       if (!d.mine.length) return drawEmptyList(g, ctx, ctx.t(NOTHING_MINE));
       const c = ctx.theme.colors;
       drawCards(g, ctx, d.mine, d.mineTotal, {
-        right: (card) => ({ text: columnName(ctx, card.column), color: card.blocked ? c.alert : c.inkDim }),
+        right: (card) => ({ text: columnName(ctx, card.column, card.columnBuiltin), color: card.blocked ? c.alert : c.inkDim }),
         detail: (card) => join([card.ref, card.blocked ? ctx.t(BLOCKED) : '', daysText(ctx, card), card.assignees.length > 1 ? card.assignees.join(', ') : '']),
       });
     });
@@ -153,7 +154,7 @@ export const stale = defineWidget({
       drawCards(g, ctx, d.stuck, d.stuckTotal, {
         dot: (card) => (card.blocked ? c.alert : c.warn),
         right: (card) => (card.blocked ? { text: ctx.t(BLOCKED), color: c.alert, optional: true } : { text: daysText(ctx, card), color: c.warn }),
-        detail: (card) => join([card.days !== null ? fill(ctx.t(DAYS_IN), { n: card.days, col: columnName(ctx, card.column) }) : columnName(ctx, card.column), card.ref, card.assignees.join(', ')]),
+        detail: (card) => join([card.days !== null ? fill(ctx.t(DAYS_IN), { n: `${card.approx ? '~' : ''}${card.days}`, col: columnName(ctx, card.column, card.columnBuiltin) }) : columnName(ctx, card.column, card.columnBuiltin), card.ref, card.assignees.join(', ')]),
       });
     });
   },

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { HttpError, PluginError } from '@kiosko/sdk';
 import { computeBoard } from '../../board.ts';
-import { fakeFetch, readDeps } from '../../fakes.ts';
+import { fakeFetch, readDeps, NO_GITLAB } from '../../fakes.ts';
 import { fixture } from '../../fixtures.ts';
 import type { RawBoard } from '../../types.ts';
 import type { ProviderOptions } from '../provider.ts';
@@ -12,7 +12,7 @@ import { parseStates } from './parse.ts';
 const NOW = Date.parse('2026-11-26T10:00:00Z');
 const opts = (o: Partial<ProviderOptions> = {}): ProviderOptions => ({
   provider: 'linear', githubProject: '', githubField: 'Status', githubIterationField: 'Iteration', githubToken: '', githubHost: '', ghBin: 'gh',
-  trelloBoard: '', trelloKey: '', trelloToken: '', linearTeam: 'eng', linearKey: 'lin_api_fake000', ...o,
+  trelloBoard: '', trelloKey: '', trelloToken: '', linearTeam: 'eng', linearKey: 'lin_api_fake000', ...NO_GITLAB, ...o,
 });
 
 /** Linear's GraphQL endpoint: the team, then issues paged with `after`. */

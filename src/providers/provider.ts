@@ -1,7 +1,7 @@
 /**
  * A board provider: where one kind of board comes from. The source, its
  * backoff and profiles, and every widget work with any of them; a new one
- * (Jira, GitLab issue boards…) is a module here, listed in
+ * (Jira, Azure Boards…) is a module here, listed in
  * `providers/index.ts`, with its options added to the source.
  */
 import { HttpError, PluginError, retryAtOf, type HttpClient, type Localized } from '@kiosko/sdk';
@@ -28,6 +28,24 @@ export interface ProviderOptions {
   /** Linear: the team's key (`ENG`). */
   linearTeam: string;
   linearKey: string;
+  /** GitLab: the group (`acme`, `acme/platform`) or project (`acme/platform/web`), or a board’s address. */
+  gitlabGroup: string;
+  /** GitLab: `auto` (a project if there is one by that path, else a group), `group` or `project`. */
+  gitlabKind: 'auto' | 'group' | 'project';
+  /** GitLab: the board's id or name; empty: the first. */
+  gitlabBoard: string;
+  gitlabToken: string;
+  /** GitLab: a self-managed host; empty: gitlab.com. */
+  gitlabHost: string;
+  /** The glab command, for its token when there is none. */
+  glabBin: string;
+  /** GitLab: the Closed list counts the issues closed in these many days; 0 leaves it out. */
+  gitlabClosedDays: number;
+  /** GitLab: time in a list from the label events (`events`) or the last update (`updated`). */
+  gitlabTimeInColumn: 'events' | 'updated';
+  /** The board options a provider may use to read less (GitLab fetches label events only where they count). */
+  staleDays?: number;
+  wipLimits?: Record<string, string>;
 }
 
 export interface ReadDeps {
@@ -47,7 +65,7 @@ export interface ReadDeps {
 }
 
 export interface BoardProvider {
-  id: 'github' | 'trello' | 'linear';
+  id: 'github' | 'gitlab' | 'trello' | 'linear';
   /** For the editor: "GitHub Projects". */
   name: Localized;
   /** Hosts it contacts (the plugin's `permissions.network`). */
