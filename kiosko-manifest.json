@@ -1,0 +1,1123 @@
+{
+  "manifest": 1,
+  "id": "board",
+  "package": "kiosko-plugin-board",
+  "name": {
+    "en": "Kanban board",
+    "es": "Tablero kanban",
+    "de": "Kanban-Board",
+    "zh-Hans": "看板",
+    "zh-Hant": "看板"
+  },
+  "version": "0.1.0",
+  "description": {
+    "en": "Your kanban board at a glance: cards per column with work-in-progress limits (amber over, red far over), what is assigned to you, and what is blocked or stuck in a column, with the sprint’s progress. GitHub Projects, Trello or Linear; one profile per board.",
+    "es": "Tu tablero kanban de un vistazo: tarjetas por columna con límites de trabajo en curso (ámbar por encima, rojo muy por encima), lo que tienes asignado y lo bloqueado o estancado en una columna, con el avance del sprint. GitHub Projects, Trello o Linear; un perfil por tablero.",
+    "de": "Dein Kanban-Board auf einen Blick: Karten je Spalte mit WIP-Limits (gelb darüber, rot weit darüber), was dir zugewiesen ist und was blockiert ist oder in einer Spalte liegen bleibt, mit dem Fortschritt des Sprints. GitHub Projects, Trello oder Linear; ein Profil je Board.",
+    "zh-Hans": "一眼看清你的看板：每列卡片数及在制品（WIP）上限（超出为琥珀色，远超为红色）、分配给你的卡片、受阻或在某列停滞的卡片，以及冲刺进度。支持 GitHub Projects、Trello 和 Linear；每个看板一个配置文件。",
+    "zh-Hant": "一眼看清你的看板：每欄卡片數及在製品（WIP）上限（超出為琥珀色，遠超為紅色）、指派給你的卡片、受阻或在某欄停滯的卡片，以及衝刺進度。支援 GitHub Projects、Trello 和 Linear；每個看板一個設定檔。"
+  },
+  "author": "Loksly",
+  "license": "MIT",
+  "homepage": "https://github.com/kiosko-lcd/kiosko-plugin-board#readme",
+  "repository": "https://github.com/kiosko-lcd/kiosko-plugin-board",
+  "icon": "square-kanban",
+  "sdk": "^0.2.0",
+  "platforms": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "de",
+    "zh-Hant",
+    "zh-Hans"
+  ],
+  "categories": [
+    "productivity"
+  ],
+  "tags": [
+    "kanban",
+    "board",
+    "wip",
+    "github",
+    "trello",
+    "linear",
+    "tasks",
+    "blocked",
+    "stale"
+  ],
+  "permissions": {
+    "network": [
+      "api.github.com",
+      "api.trello.com",
+      "api.linear.app",
+      "user"
+    ],
+    "exec": [
+      "gh"
+    ]
+  },
+  "riskyOptions": [
+    {
+      "path": "board/board: githubToken",
+      "risk": [],
+      "secret": true
+    },
+    {
+      "path": "board/board: githubHost",
+      "risk": [
+        "network"
+      ],
+      "secret": false
+    },
+    {
+      "path": "board/board: ghBin",
+      "risk": [
+        "exec"
+      ],
+      "secret": false
+    },
+    {
+      "path": "board/board: trelloKey",
+      "risk": [],
+      "secret": true
+    },
+    {
+      "path": "board/board: trelloToken",
+      "risk": [],
+      "secret": true
+    },
+    {
+      "path": "board/board: linearKey",
+      "risk": [],
+      "secret": true
+    }
+  ],
+  "requires": [],
+  "optional": [],
+  "widgets": [
+    {
+      "type": "board/board",
+      "name": {
+        "en": "Board",
+        "es": "Tablero",
+        "de": "Board",
+        "zh-Hans": "看板",
+        "zh-Hant": "看板"
+      },
+      "description": {
+        "en": "Cards per column of your kanban board, as bars or counts, against each column’s WIP limit: amber over it, red far over it. The sprint’s progress at the end, where the board has one.",
+        "es": "Las tarjetas por columna de tu tablero kanban, en barras o cifras, frente al límite WIP de cada columna: ámbar por encima, rojo muy por encima. Al final, el avance del sprint, si el tablero lo tiene.",
+        "de": "Karten je Spalte deines Kanban-Boards, als Balken oder Zahlen, gegen das WIP-Limit jeder Spalte: gelb darüber, rot weit darüber. Am Ende der Fortschritt des Sprints, wenn das Board einen hat.",
+        "zh-Hans": "看板中每列的卡片数，以条形或数字显示，并与各列的 WIP 上限对比：超出为琥珀色，远超为红色。看板有冲刺时，末尾显示其进度。",
+        "zh-Hant": "看板中每欄的卡片數，以長條或數字顯示，並與各欄的 WIP 上限對比：超出為琥珀色，遠超為紅色。看板有衝刺時，末尾顯示其進度。"
+      },
+      "icon": "square-kanban",
+      "category": "productivity",
+      "tags": [
+        "kanban",
+        "board",
+        "wip",
+        "github",
+        "trello",
+        "linear"
+      ],
+      "size": {
+        "min": {
+          "w": 120,
+          "h": 40
+        },
+        "preferred": {
+          "w": 480,
+          "h": 200
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "board/board"
+      ],
+      "options": {
+        "default": {
+          "style": "auto",
+          "hideColumns": [],
+          "showCycle": true
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "style": {
+            "title": "Style",
+            "description": "Automatic: bars where they fit, a line of counts in a small tile.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Style",
+                "es": "Estilo",
+                "de": "Stil",
+                "zh-Hans": "样式",
+                "zh-Hant": "樣式"
+              },
+              "help": {
+                "en": "Automatic: bars where they fit, a line of counts in a small tile.",
+                "es": "Automático: barras donde caben, una línea de cifras en una tesela pequeña.",
+                "de": "Automatisch: Balken, wo sie passen, eine Zeile mit Zahlen in einer kleinen Kachel.",
+                "zh-Hans": "自动：空间足够时显示条形，小格子里显示一行数字。",
+                "zh-Hant": "自動：空間足夠時顯示長條，小方格裡顯示一列數字。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hans": "自动",
+                  "zh-Hant": "自動"
+                },
+                "bars": {
+                  "en": "Bars",
+                  "es": "Barras",
+                  "de": "Balken",
+                  "zh-Hans": "条形",
+                  "zh-Hant": "長條"
+                },
+                "counts": {
+                  "en": "Counts",
+                  "es": "Cifras",
+                  "de": "Zahlen",
+                  "zh-Hans": "数字",
+                  "zh-Hant": "數字"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "bars",
+              "counts"
+            ]
+          },
+          "hideColumns": {
+            "title": "Columns to leave out",
+            "description": "Empty: all. Names or patterns, comma-separated: * matches anything, a leading ! leaves out (web, acme/*, !*-old).",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "Columns to leave out",
+                "es": "Columnas que no se muestran",
+                "de": "Ausgeblendete Spalten",
+                "zh-Hans": "不显示的列",
+                "zh-Hant": "不顯示的欄"
+              },
+              "help": {
+                "en": "Empty: all. Names or patterns, comma-separated: * matches anything, a leading ! leaves out (web, acme/*, !*-old).",
+                "es": "Vacío: todos. Nombres o patrones separados por comas: * vale por cualquier cosa y un ! delante excluye (web, acme/*, !*-old).",
+                "de": "Leer: alle. Namen oder Muster, durch Kommas getrennt: * steht für alles, ein ! davor schließt aus (web, acme/*, !*-old).",
+                "zh-Hant": "留空：全部。填入名稱或模式，以逗號分隔：* 代表任意字元，開頭加 ! 則排除（web, acme/*, !*-old）。",
+                "zh-Hans": "留空：全部。填写名称或模式，用逗号分隔：* 匹配任意内容，开头加 ! 表示排除（web, acme/*, !*-old）。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "board/board",
+                "list": "columns"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "board/board",
+                  "list": "columns"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "showCycle": {
+            "title": "Show the sprint’s progress",
+            "description": "GitHub’s current iteration, Linear’s active cycle.",
+            "default": true,
+            "x-ui": {
+              "label": {
+                "en": "Show the sprint’s progress",
+                "es": "Mostrar el avance del sprint",
+                "de": "Fortschritt des Sprints zeigen",
+                "zh-Hans": "显示冲刺进度",
+                "zh-Hant": "顯示衝刺進度"
+              },
+              "help": {
+                "en": "GitHub’s current iteration, Linear’s active cycle.",
+                "es": "La iteración actual de GitHub, el ciclo activo de Linear.",
+                "de": "Die aktuelle Iteration bei GitHub, der aktive Zyklus bei Linear.",
+                "zh-Hans": "GitHub 的当前迭代、Linear 的活动周期。",
+                "zh-Hant": "GitHub 的目前迭代、Linear 的進行中週期。"
+              }
+            },
+            "type": "boolean"
+          }
+        }
+      },
+      "screenshot": "docs/board.png",
+      "animated": false,
+      "urgent": false
+    },
+    {
+      "type": "board/mine",
+      "name": {
+        "en": "Mine",
+        "es": "Lo mío",
+        "de": "Meins",
+        "zh-Hans": "我的卡片",
+        "zh-Hant": "我的卡片"
+      },
+      "description": {
+        "en": "The cards assigned to you (or to the people set in the source) and the column each is in, furthest along first. Done columns are left out.",
+        "es": "Las tarjetas asignadas a ti (o a las personas de la fuente) y la columna en la que está cada una, las más avanzadas primero. Sin las columnas de terminado.",
+        "de": "Die dir (oder den in der Datenquelle eingetragenen Personen) zugewiesenen Karten und ihre Spalte, die am weitesten fortgeschrittenen zuerst. Ohne Erledigt-Spalten.",
+        "zh-Hans": "分配给你（或数据源中设置的成员）的卡片及其所在列，进度最靠前的排在最前。不含完成列。",
+        "zh-Hant": "指派給你（或資料來源中設定的成員）的卡片及其所在欄，進度最前面的排在最前。不含完成欄。"
+      },
+      "icon": "user-check",
+      "category": "productivity",
+      "tags": [
+        "kanban",
+        "board",
+        "tasks",
+        "github",
+        "trello",
+        "linear"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 44
+        },
+        "preferred": {
+          "w": 320,
+          "h": 200
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "board/board"
+      ],
+      "options": {
+        "default": {
+          "rows": 0,
+          "layout": "auto"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          }
+        }
+      },
+      "screenshot": "docs/mine.png",
+      "animated": false,
+      "urgent": false
+    },
+    {
+      "type": "board/stale",
+      "name": {
+        "en": "Blocked and stale",
+        "es": "Bloqueadas y estancadas",
+        "de": "Blockiert und liegen geblieben",
+        "zh-Hans": "受阻与停滞",
+        "zh-Hant": "受阻與停滯"
+      },
+      "description": {
+        "en": "Cards labelled blocked (red) and cards in one column for too many days (amber), the blocked first, then the longest waiting. Passes its turn while there are none.",
+        "es": "Tarjetas con la etiqueta de bloqueo (en rojo) y tarjetas demasiados días en una columna (en ámbar), primero las bloqueadas y luego las que más llevan esperando. Cede su turno mientras no haya ninguna.",
+        "de": "Als blockiert markierte Karten (rot) und Karten, die zu viele Tage in einer Spalte liegen (gelb), zuerst die blockierten, dann die am längsten wartenden. Gibt ihren Platz ab, solange es keine gibt.",
+        "zh-Hans": "带受阻标签的卡片（红色）和在同一列停留过久的卡片（琥珀色），先列受阻的，再按等待时长排列。没有时让出位置。",
+        "zh-Hant": "帶受阻標籤的卡片（紅色）和在同一欄停留過久的卡片（琥珀色），先列受阻的，再依等待時長排列。沒有時讓出位置。"
+      },
+      "icon": "hourglass",
+      "category": "productivity",
+      "tags": [
+        "kanban",
+        "board",
+        "blocked",
+        "stale",
+        "github",
+        "trello",
+        "linear"
+      ],
+      "size": {
+        "min": {
+          "w": 160,
+          "h": 44
+        },
+        "preferred": {
+          "w": 320,
+          "h": 200
+        }
+      },
+      "chrome": "card",
+      "sources": [
+        "board/board"
+      ],
+      "options": {
+        "default": {
+          "rows": 0,
+          "layout": "auto"
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "rows": {
+            "title": "Rows",
+            "description": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+            "default": 0,
+            "x-ui": {
+              "label": {
+                "en": "Rows",
+                "es": "Filas",
+                "de": "Zeilen",
+                "zh-Hant": "列數",
+                "zh-Hans": "行数"
+              },
+              "help": {
+                "en": "0 = as many as fit. A number shows that many, in rows of a readable size (fewer when the tile is too small for them); the rest are counted in \"+N more\".",
+                "es": "0 = las que quepan. Con un número se ven esas, en filas de un tamaño legible (menos si la tesela no da para ellas); el resto se cuenta en «+N más».",
+                "de": "0 = so viele, wie passen. Eine Zahl zeigt so viele, in Zeilen lesbarer Größe (weniger, wenn die Kachel dafür zu klein ist); der Rest wird als „+N weitere“ gezählt.",
+                "zh-Hant": "0 = 盡量放滿。填數字則顯示該數量，並以易讀的大小排列（方格太小時會減少）；其餘的計入「還有 N 個」。",
+                "zh-Hans": "0 = 尽量放满。填数字则显示该数量，并以易读的大小排列（格子太小时会减少）；其余的计入“还有 N 个”。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30
+          },
+          "layout": {
+            "title": "Row layout",
+            "description": "Automatic: the widget picks by the tile's shape.",
+            "default": "auto",
+            "x-ui": {
+              "label": {
+                "en": "Row layout",
+                "es": "Formato de fila",
+                "de": "Zeilenlayout",
+                "zh-Hant": "列版面",
+                "zh-Hans": "行布局"
+              },
+              "help": {
+                "en": "Automatic: the widget picks by the tile's shape.",
+                "es": "Automático: el widget elige según la forma de la tesela.",
+                "de": "Automatisch: Das Widget wählt nach der Form der Kachel.",
+                "zh-Hant": "自動：小工具依方格形狀選擇。",
+                "zh-Hans": "自动：小组件根据格子形状选择。"
+              },
+              "labels": {
+                "auto": {
+                  "en": "Automatic",
+                  "es": "Automático",
+                  "de": "Automatisch",
+                  "zh-Hant": "自動",
+                  "zh-Hans": "自动"
+                },
+                "one-line": {
+                  "en": "One line",
+                  "es": "Una línea",
+                  "de": "Eine Zeile",
+                  "zh-Hant": "單行",
+                  "zh-Hans": "单行"
+                },
+                "detailed": {
+                  "en": "Detailed",
+                  "es": "Detallado",
+                  "de": "Ausführlich",
+                  "zh-Hant": "詳細",
+                  "zh-Hans": "详细"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "auto",
+              "one-line",
+              "detailed"
+            ]
+          }
+        }
+      },
+      "screenshot": "docs/stale.png",
+      "animated": false,
+      "urgent": false
+    }
+  ],
+  "sources": [
+    {
+      "type": "board/board",
+      "name": {
+        "en": "Kanban board",
+        "es": "Tablero kanban",
+        "de": "Kanban-Board",
+        "zh-Hans": "看板",
+        "zh-Hant": "看板"
+      },
+      "description": {
+        "en": "One kanban board: a GitHub project, a Trello board or a Linear team. Cards per column against their WIP limits, the ones assigned to you and the ones blocked or stuck in a column, and the sprint’s progress. Read every 3 minutes, backing off when the provider asks. Profiles: one per board.",
+        "es": "Un tablero kanban: un proyecto de GitHub, un tablero de Trello o un equipo de Linear. Tarjetas por columna frente a sus límites WIP, las asignadas a ti y las bloqueadas o estancadas en una columna, y el avance del sprint. Se lee cada 3 minutos, y espera más si el proveedor lo pide. Perfiles: uno por tablero.",
+        "de": "Ein Kanban-Board: ein GitHub-Projekt, ein Trello-Board oder ein Linear-Team. Karten je Spalte gegen ihre WIP-Limits, die dir zugewiesenen und die blockierten oder in einer Spalte liegen gebliebenen, und der Fortschritt des Sprints. Alle 3 Minuten gelesen, mit längeren Pausen, wenn der Anbieter darum bittet. Profile: eines je Board.",
+        "zh-Hans": "一个看板：GitHub 项目、Trello 看板或 Linear 团队。每列卡片数与其 WIP 上限对比、分配给你的卡片、受阻或在某列停滞的卡片，以及冲刺进度。每 3 分钟读取一次，服务方要求时会延后。配置文件：每个看板一个。",
+        "zh-Hant": "一個看板：GitHub 專案、Trello 看板或 Linear 團隊。每欄卡片數與其 WIP 上限對比、指派給你的卡片、受阻或在某欄停滯的卡片，以及衝刺進度。每 3 分鐘讀取一次，服務方要求時會延後。設定檔：每個看板一個。"
+      },
+      "polled": true,
+      "intervalMs": 180000,
+      "profiles": true,
+      "options": {
+        "default": {
+          "provider": "github",
+          "githubProject": "",
+          "githubToken": "",
+          "githubField": "Status",
+          "githubIterationField": "Iteration",
+          "githubHost": "",
+          "ghBin": "gh",
+          "trelloBoard": "",
+          "trelloKey": "",
+          "trelloToken": "",
+          "linearTeam": "",
+          "linearKey": "",
+          "people": [],
+          "wipLimits": {},
+          "wipAlertExtra": 2,
+          "alertWip": false,
+          "doneColumns": [
+            "done",
+            "closed",
+            "complete*",
+            "shipped",
+            "released",
+            "archived"
+          ],
+          "staleDays": 5,
+          "blockedLabels": [
+            "blocked"
+          ]
+        },
+        "x-ui": {},
+        "type": "object",
+        "properties": {
+          "provider": {
+            "title": "Board",
+            "description": "Where the board lives. Fill in only that provider’s fields below.",
+            "default": "github",
+            "x-ui": {
+              "label": {
+                "en": "Board",
+                "es": "Tablero",
+                "de": "Board",
+                "zh-Hans": "看板",
+                "zh-Hant": "看板"
+              },
+              "help": {
+                "en": "Where the board lives. Fill in only that provider’s fields below.",
+                "es": "Dónde está el tablero. Rellena solo los campos de ese proveedor, abajo.",
+                "de": "Wo das Board liegt. Fülle unten nur die Felder dieses Anbieters aus.",
+                "zh-Hans": "看板所在的服务。只需填写下方该服务的字段。",
+                "zh-Hant": "看板所在的服務。只需填寫下方該服務的欄位。"
+              },
+              "labels": {
+                "github": {
+                  "en": "GitHub Projects",
+                  "es": "GitHub Projects",
+                  "de": "GitHub Projects",
+                  "zh-Hans": "GitHub Projects",
+                  "zh-Hant": "GitHub Projects"
+                },
+                "trello": {
+                  "en": "Trello",
+                  "es": "Trello",
+                  "de": "Trello",
+                  "zh-Hans": "Trello",
+                  "zh-Hant": "Trello"
+                },
+                "linear": {
+                  "en": "Linear",
+                  "es": "Linear",
+                  "de": "Linear",
+                  "zh-Hans": "Linear",
+                  "zh-Hant": "Linear"
+                }
+              }
+            },
+            "type": "string",
+            "enum": [
+              "github",
+              "trello",
+              "linear"
+            ]
+          },
+          "githubProject": {
+            "title": "GitHub project",
+            "description": "Its address (an organisation’s or a user’s project), or owner/number.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "GitHub project",
+                "es": "Proyecto de GitHub",
+                "de": "GitHub-Projekt",
+                "zh-Hans": "GitHub 项目",
+                "zh-Hant": "GitHub 專案"
+              },
+              "help": {
+                "en": "Its address (an organisation’s or a user’s project), or owner/number.",
+                "es": "Su dirección (de un proyecto de organización o de usuario), o propietario/número.",
+                "de": "Seine Adresse (Projekt einer Organisation oder eines Benutzers) oder Besitzer/Nummer.",
+                "zh-Hans": "项目地址（组织或用户的项目），或 所有者/编号。",
+                "zh-Hant": "專案位址（組織或使用者的專案），或 擁有者/編號。"
+              },
+              "placeholder": "https://github.com/orgs/acme/projects/3"
+            },
+            "type": "string"
+          },
+          "githubToken": {
+            "title": "GitHub token",
+            "description": "Classic with read:project (and repo for private repositories), or fine-grained with Projects: read. Empty: the gh CLI’s login (gh auth refresh -s read:project). Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "GitHub token",
+                "es": "Token de GitHub",
+                "de": "GitHub-Token",
+                "zh-Hans": "GitHub 令牌",
+                "zh-Hant": "GitHub 權杖"
+              },
+              "help": {
+                "en": "Classic with read:project (and repo for private repositories), or fine-grained with Projects: read. Empty: the gh CLI’s login (gh auth refresh -s read:project).",
+                "es": "Clásico con read:project (y repo para repositorios privados), o fine-grained con Projects: read. Vacío: la sesión del CLI gh (gh auth refresh -s read:project).",
+                "de": "Klassisch mit read:project (und repo für private Repositorys) oder fine-grained mit Projects: read. Leer: die Anmeldung der gh-CLI (gh auth refresh -s read:project).",
+                "zh-Hans": "经典令牌需 read:project（私有仓库另需 repo），或细粒度令牌需 Projects: read。留空：使用 gh CLI 的登录（gh auth refresh -s read:project）。",
+                "zh-Hant": "傳統權杖需 read:project（私有儲存庫另需 repo），或細粒度權杖需 Projects: read。留空：使用 gh CLI 的登入（gh auth refresh -s read:project）。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "githubField": {
+            "title": "Columns from the field",
+            "description": "A single-select field of the project. Default: Status.",
+            "default": "Status",
+            "x-ui": {
+              "label": {
+                "en": "Columns from the field",
+                "es": "Columnas del campo",
+                "de": "Spalten aus dem Feld",
+                "zh-Hans": "列来自字段",
+                "zh-Hant": "欄來自欄位"
+              },
+              "help": {
+                "en": "A single-select field of the project. Default: Status.",
+                "es": "Un campo de selección única del proyecto. Por defecto: Status.",
+                "de": "Ein Einfachauswahl-Feld des Projekts. Standard: Status.",
+                "zh-Hans": "项目中的单选字段。默认：Status。",
+                "zh-Hant": "專案中的單選欄位。預設：Status。"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          },
+          "githubIterationField": {
+            "title": "Iteration field",
+            "description": "For the sprint’s progress. Default: Iteration.",
+            "default": "Iteration",
+            "x-ui": {
+              "label": {
+                "en": "Iteration field",
+                "es": "Campo de iteración",
+                "de": "Iterationsfeld",
+                "zh-Hans": "迭代字段",
+                "zh-Hant": "迭代欄位"
+              },
+              "help": {
+                "en": "For the sprint’s progress. Default: Iteration.",
+                "es": "Para el avance del sprint. Por defecto: Iteration.",
+                "de": "Für den Fortschritt des Sprints. Standard: Iteration.",
+                "zh-Hans": "用于冲刺进度。默认：Iteration。",
+                "zh-Hant": "用於衝刺進度。預設：Iteration。"
+              },
+              "advanced": true
+            },
+            "type": "string"
+          },
+          "githubHost": {
+            "title": "GitHub host",
+            "description": "Empty: github.com. A GitHub Enterprise Server’s host otherwise.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "GitHub host",
+                "es": "Host de GitHub",
+                "de": "GitHub-Host",
+                "zh-Hans": "GitHub 主机",
+                "zh-Hant": "GitHub 主機"
+              },
+              "help": {
+                "en": "Empty: github.com. A GitHub Enterprise Server’s host otherwise.",
+                "es": "Vacío: github.com. Si no, el host de un GitHub Enterprise Server.",
+                "de": "Leer: github.com. Sonst der Host eines GitHub Enterprise Server.",
+                "zh-Hans": "留空：github.com。否则填写 GitHub Enterprise Server 的主机。",
+                "zh-Hant": "留空：github.com。否則填寫 GitHub Enterprise Server 的主機。"
+              },
+              "advanced": true,
+              "placeholder": "github.com"
+            },
+            "x-risk": "network",
+            "type": "string"
+          },
+          "ghBin": {
+            "title": "gh command",
+            "default": "gh",
+            "x-ui": {
+              "label": {
+                "en": "gh command",
+                "es": "Comando gh",
+                "de": "gh-Befehl",
+                "zh-Hans": "gh 命令",
+                "zh-Hant": "gh 指令"
+              },
+              "advanced": true,
+              "format": "path"
+            },
+            "x-risk": "exec",
+            "type": "string"
+          },
+          "trelloBoard": {
+            "title": "Trello board",
+            "description": "Its address, or its id.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Trello board",
+                "es": "Tablero de Trello",
+                "de": "Trello-Board",
+                "zh-Hans": "Trello 看板",
+                "zh-Hant": "Trello 看板"
+              },
+              "help": {
+                "en": "Its address, or its id.",
+                "es": "Su dirección, o su id.",
+                "de": "Seine Adresse oder seine ID.",
+                "zh-Hans": "看板地址或其 ID。",
+                "zh-Hant": "看板位址或其 ID。"
+              },
+              "placeholder": "https://trello.com/b/nC8QJJoZ/sprint"
+            },
+            "type": "string"
+          },
+          "trelloKey": {
+            "title": "Trello API key",
+            "description": "From a Power-Up of yours at trello.com/apps/admin (Trello Auth tab). Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Trello API key",
+                "es": "Clave de API de Trello",
+                "de": "Trello-API-Schlüssel",
+                "zh-Hans": "Trello API 密钥",
+                "zh-Hant": "Trello API 金鑰"
+              },
+              "help": {
+                "en": "From a Power-Up of yours at trello.com/apps/admin (Trello Auth tab).",
+                "es": "De un Power-Up tuyo en trello.com/apps/admin (pestaña Trello Auth).",
+                "de": "Von einem eigenen Power-Up unter trello.com/apps/admin (Reiter Trello Auth).",
+                "zh-Hans": "来自你在 trello.com/apps/admin 的 Power-Up（Trello Auth 标签页）。",
+                "zh-Hant": "來自你在 trello.com/apps/admin 的 Power-Up（Trello Auth 分頁）。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "trelloToken": {
+            "title": "Trello token",
+            "description": "Read only: see the README for the authorize address. Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Trello token",
+                "es": "Token de Trello",
+                "de": "Trello-Token",
+                "zh-Hans": "Trello 令牌",
+                "zh-Hant": "Trello 權杖"
+              },
+              "help": {
+                "en": "Read only: see the README for the authorize address.",
+                "es": "Solo lectura: la dirección para autorizarlo está en el README.",
+                "de": "Nur lesen: die Adresse zum Autorisieren steht im README.",
+                "zh-Hans": "只读：授权地址见 README。",
+                "zh-Hant": "唯讀：授權位址見 README。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "linearTeam": {
+            "title": "Linear team key",
+            "description": "The letters in front of its issues (ENG-42 → ENG).",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Linear team key",
+                "es": "Clave del equipo de Linear",
+                "de": "Linear-Teamschlüssel",
+                "zh-Hans": "Linear 团队键",
+                "zh-Hant": "Linear 團隊鍵"
+              },
+              "help": {
+                "en": "The letters in front of its issues (ENG-42 → ENG).",
+                "es": "Las letras delante de sus incidencias (ENG-42 → ENG).",
+                "de": "Die Buchstaben vor seinen Issues (ENG-42 → ENG).",
+                "zh-Hans": "其议题编号前的字母（ENG-42 → ENG）。",
+                "zh-Hant": "其議題編號前的字母（ENG-42 → ENG）。"
+              },
+              "placeholder": "ENG"
+            },
+            "type": "string"
+          },
+          "linearKey": {
+            "title": "Linear API key",
+            "description": "Personal, from Linear → Settings → Security & access; Read is enough. Secret: leave it empty (or a placeholder such as \"<token>\"). Kiosko keeps the value it already has, or asks for it in the editor.",
+            "default": "",
+            "x-ui": {
+              "label": {
+                "en": "Linear API key",
+                "es": "Clave de API de Linear",
+                "de": "Linear-API-Schlüssel",
+                "zh-Hans": "Linear API 密钥",
+                "zh-Hant": "Linear API 金鑰"
+              },
+              "help": {
+                "en": "Personal, from Linear → Settings → Security & access; Read is enough.",
+                "es": "Personal, de Linear → Settings → Security & access; basta con Read.",
+                "de": "Persönlich, aus Linear → Settings → Security & access; Read genügt.",
+                "zh-Hans": "个人密钥，在 Linear → Settings → Security & access 创建；Read 权限即可。",
+                "zh-Hant": "個人金鑰，在 Linear → Settings → Security & access 建立；Read 權限即可。"
+              },
+              "secret": true
+            },
+            "x-secret": true,
+            "type": "string"
+          },
+          "people": {
+            "title": "People (Mine)",
+            "description": "Whose cards the Mine list shows: logins or usernames, comma-separated. Empty: the account of the credentials.",
+            "default": [],
+            "x-ui": {
+              "label": {
+                "en": "People (Mine)",
+                "es": "Personas (Lo mío)",
+                "de": "Personen (Meins)",
+                "zh-Hans": "成员（我的）",
+                "zh-Hant": "成員（我的）"
+              },
+              "help": {
+                "en": "Whose cards the Mine list shows: logins or usernames, comma-separated. Empty: the account of the credentials.",
+                "es": "De quién son las tarjetas de «Lo mío»: logins o nombres de usuario, separados por comas. Vacío: la cuenta de las credenciales.",
+                "de": "Wessen Karten die Liste „Meins“ zeigt: Logins oder Benutzernamen, durch Kommas getrennt. Leer: das Konto der Anmeldedaten.",
+                "zh-Hans": "“我的”列表显示谁的卡片：登录名或用户名，用逗号分隔。留空：凭据所属的账号。",
+                "zh-Hant": "「我的」清單顯示誰的卡片：登入名稱或使用者名稱，以逗號分隔。留空：憑證所屬的帳號。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "board/board",
+                "list": "people"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "board/board",
+                  "list": "people"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "wipLimits": {
+            "title": "Work-in-progress limits",
+            "description": "Most cards each column should hold. Over it: amber. Trello lists’ own limits count when a column isn’t here; 0 removes one.",
+            "default": {},
+            "x-ui": {
+              "label": {
+                "en": "Work-in-progress limits",
+                "es": "Límites de trabajo en curso",
+                "de": "Limits für laufende Arbeit",
+                "zh-Hans": "在制品（WIP）上限",
+                "zh-Hant": "在製品（WIP）上限"
+              },
+              "help": {
+                "en": "Most cards each column should hold. Over it: amber. Trello lists’ own limits count when a column isn’t here; 0 removes one.",
+                "es": "Cuántas tarjetas debería tener como mucho cada columna. Por encima: ámbar. Si una columna no está aquí cuenta el límite de la propia lista de Trello; 0 lo quita.",
+                "de": "Höchstzahl an Karten je Spalte. Darüber: gelb. Fehlt eine Spalte hier, gilt das Limit der Trello-Liste selbst; 0 entfernt es.",
+                "zh-Hans": "每列最多应有的卡片数。超过：琥珀色。未在此设置的列使用 Trello 列表自身的上限；0 表示取消。",
+                "zh-Hant": "每欄最多應有的卡片數。超過：琥珀色。未在此設定的欄使用 Trello 清單本身的上限；0 表示取消。"
+              },
+              "keyChoices": {
+                "source": "board/board",
+                "list": "columns"
+              }
+            },
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "wipAlertExtra": {
+            "title": "Red at this many over the limit",
+            "description": "0: over the limit is always amber.",
+            "default": 2,
+            "x-ui": {
+              "label": {
+                "en": "Red at this many over the limit",
+                "es": "Rojo con tantas por encima del límite",
+                "de": "Rot ab so vielen über dem Limit",
+                "zh-Hans": "超出上限这么多张时显示红色",
+                "zh-Hant": "超出上限這麼多張時顯示紅色"
+              },
+              "help": {
+                "en": "0: over the limit is always amber.",
+                "es": "0: por encima del límite siempre es ámbar.",
+                "de": "0: über dem Limit ist immer gelb.",
+                "zh-Hans": "0：超出上限时始终为琥珀色。",
+                "zh-Hant": "0：超出上限時一律為琥珀色。"
+              }
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50
+          },
+          "alertWip": {
+            "title": "Alert when a column goes over its limit",
+            "description": "A full-screen notice, once each time.",
+            "default": false,
+            "x-ui": {
+              "label": {
+                "en": "Alert when a column goes over its limit",
+                "es": "Avisar cuando una columna pase de su límite",
+                "de": "Warnen, wenn eine Spalte ihr Limit überschreitet",
+                "zh-Hans": "某列超出上限时提醒",
+                "zh-Hant": "某欄超出上限時提醒"
+              },
+              "help": {
+                "en": "A full-screen notice, once each time.",
+                "es": "Un aviso a pantalla completa, una vez cada vez.",
+                "de": "Ein Vollbild-Hinweis, einmal pro Mal.",
+                "zh-Hans": "全屏提醒，每次一次。",
+                "zh-Hant": "全螢幕提醒，每次一次。"
+              }
+            },
+            "type": "boolean"
+          },
+          "doneColumns": {
+            "title": "Done columns",
+            "description": "No WIP limit, never stale, not in Mine; they count for the sprint’s progress. Linear’s completed states are always done.",
+            "default": [
+              "done",
+              "closed",
+              "complete*",
+              "shipped",
+              "released",
+              "archived"
+            ],
+            "x-ui": {
+              "label": {
+                "en": "Done columns",
+                "es": "Columnas de terminado",
+                "de": "Erledigt-Spalten",
+                "zh-Hans": "完成列",
+                "zh-Hant": "完成欄"
+              },
+              "help": {
+                "en": "No WIP limit, never stale, not in Mine; they count for the sprint’s progress. Linear’s completed states are always done.",
+                "es": "Sin límite WIP, nunca estancadas, fuera de «Lo mío»; cuentan para el avance del sprint. Los estados completados de Linear siempre lo son.",
+                "de": "Kein WIP-Limit, nie liegen geblieben, nicht in „Meins“; sie zählen für den Fortschritt des Sprints. Linears abgeschlossene Status sind es immer.",
+                "zh-Hans": "无 WIP 上限、不算停滞、不进入“我的”；计入冲刺进度。Linear 的已完成状态始终算作完成。",
+                "zh-Hant": "無 WIP 上限、不算停滯、不列入「我的」；計入衝刺進度。Linear 的已完成狀態一律算作完成。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "board/board",
+                "list": "columns"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "board/board",
+                  "list": "columns"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          },
+          "staleDays": {
+            "title": "Stale after (days in a column)",
+            "description": "0: off; only blocked cards are listed.",
+            "default": 5,
+            "x-ui": {
+              "label": {
+                "en": "Stale after (days in a column)",
+                "es": "Estancada tras (días en una columna)",
+                "de": "Liegt nach (Tage in einer Spalte)",
+                "zh-Hans": "停滞天数（在同一列中）",
+                "zh-Hant": "停滯天數（在同一欄中）"
+              },
+              "help": {
+                "en": "0: off; only blocked cards are listed.",
+                "es": "0: desactivado; solo se listan las bloqueadas.",
+                "de": "0: aus; nur blockierte Karten werden gezeigt.",
+                "zh-Hans": "0：关闭；只列出受阻的卡片。",
+                "zh-Hant": "0：關閉；只列出受阻的卡片。"
+              },
+              "unit": "d"
+            },
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 365
+          },
+          "blockedLabels": {
+            "title": "Blocked labels",
+            "description": "A card with one of these labels, or in a column of that name, is blocked. Case doesn’t matter.",
+            "default": [
+              "blocked"
+            ],
+            "x-ui": {
+              "label": {
+                "en": "Blocked labels",
+                "es": "Etiquetas de bloqueo",
+                "de": "Blockiert-Labels",
+                "zh-Hans": "受阻标签",
+                "zh-Hant": "受阻標籤"
+              },
+              "help": {
+                "en": "A card with one of these labels, or in a column of that name, is blocked. Case doesn’t matter.",
+                "es": "Una tarjeta con una de estas etiquetas, o en una columna con ese nombre, está bloqueada. Da igual mayúsculas o minúsculas.",
+                "de": "Eine Karte mit einem dieser Labels oder in einer Spalte dieses Namens ist blockiert. Groß- und Kleinschreibung egal.",
+                "zh-Hans": "带有这些标签之一，或位于同名列中的卡片视为受阻。不区分大小写。",
+                "zh-Hant": "帶有這些標籤之一，或位於同名欄中的卡片視為受阻。不區分大小寫。"
+              },
+              "widget": "filter",
+              "choices": {
+                "source": "board/board",
+                "list": "labels"
+              }
+            },
+            "type": "array",
+            "items": {
+              "default": "",
+              "x-ui": {
+                "placeholder": "name, group/*, !old-*",
+                "choices": {
+                  "source": "board/board",
+                  "list": "labels"
+                }
+              },
+              "type": "string"
+            },
+            "x-filter": true
+          }
+        }
+      }
+    }
+  ],
+  "interludes": [],
+  "templates": [],
+  "support": {
+    "issues": "https://github.com/kiosko-lcd/kiosko-plugin-board/issues",
+    "docs": "https://github.com/kiosko-lcd/kiosko-plugin-board#readme"
+  },
+  "resources": {
+    "memoryMb": 20,
+    "cpu": "low"
+  }
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "6b055210a1b2c3d4e5f60a1b",
+    "name": "Hero image for the landing page",
+    "idList": "6b0c1f2e9a1d4c0012ab3501",
+    "idMembers": [],
+    "labels": [
+      {
+        "id": "6b0c1f2e9a1d4c0012ab3602",
+        "idBoard": "6b0c1f2e9a1d4c0012ab34cd",
+        "name": "",
+        "color": "green"
+      }
+    ],
+    "dateLastActivity": "2026-11-24T09:00:00.000Z",
+    "shortUrl": "https://trello.com/c/Hk2JdP0a",
+    "idShort": 27,
+    "closed": false
+  },
+  {
+    "id": "6afffe00a1b2c3d4e5f60a1c",
+    "name": "Pricing page copy",
+    "idList": "6b0c1f2e9a1d4c0012ab3502",
+    "idMembers": [
+      "5f8e7d6c5b4a39281706f5e4"
+    ],
+    "labels": [],
+    "dateLastActivity": "2026-11-25T17:21:09.113Z",
+    "shortUrl": "https://trello.com/c/Hk2JdP0b",
+    "idShort": 28,
+    "closed": false
+  },
+  {
+    "id": "6afd5b00a1b2c3d4e5f60a1d",
+    "name": "Cookie banner",
+    "idList": "6b0c1f2e9a1d4c0012ab3502",
+    "idMembers": [
+      "5f8e7d6c5b4a39281706f5e5"
+    ],
+    "labels": [
+      {
+        "id": "6b0c1f2e9a1d4c0012ab3601",
+        "idBoard": "6b0c1f2e9a1d4c0012ab34cd",
+        "name": "Blocked",
+        "color": "red"
+      }
+    ],
+    "dateLastActivity": "2026-11-19T10:00:00.000Z",
+    "shortUrl": "https://trello.com/c/Hk2JdP0c",
+    "idShort": 29,
+    "closed": false
+  }
+]

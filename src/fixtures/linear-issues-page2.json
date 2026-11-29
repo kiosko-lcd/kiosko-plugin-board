@@ -1,0 +1,56 @@
+{
+  "data": {
+    "issues": {
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "8b2f0c4e-aaaa-4bbb-8ccc-000000000103"
+      },
+      "nodes": [
+        {
+          "id": "3a4b5c6d-0000-4e5f-8a9b-000000000103",
+          "identifier": "ENG-103",
+          "title": "Usage-based billing spike",
+          "url": "https://linear.app/acme/issue/ENG-103/usage-based-billing-spike",
+          "createdAt": "2026-11-01T09:00:00.000Z",
+          "updatedAt": "2026-11-02T10:00:00.000Z",
+          "state": {
+            "id": "8f0e1d2c-0000-4a1b-9c3d-000000000002"
+          },
+          "assignee": null,
+          "labels": {
+            "nodes": []
+          },
+          "stateHistory": {
+            "nodes": [
+              {
+                "startedAt": "2026-11-01T09:00:00.000Z",
+                "stateId": "8f0e1d2c-0000-4a1b-9c3d-000000000002"
+              }
+            ]
+          }
+        },
+        {
+          "id": "3a4b5c6d-0000-4e5f-8a9b-000000000104",
+          "identifier": "ENG-104",
+          "title": "Onboarding checklist",
+          "url": "https://linear.app/acme/issue/ENG-104/onboarding-checklist",
+          "createdAt": "2026-11-01T09:00:00.000Z",
+          "updatedAt": "2026-11-21T10:00:00.000Z",
+          "state": {
+            "id": "8f0e1d2c-0000-4a1b-9c3d-000000000003"
+          },
+          "assignee": {
+            "name": "Ana García",
+            "displayName": "ana"
+          },
+          "labels": {
+            "nodes": []
+          },
+          "stateHistory": {
+            "nodes": []
+          }
+        }
+      ]
+    }
+  }
+}

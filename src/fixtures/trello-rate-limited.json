@@ -1,0 +1,4 @@
+{
+  "error": "API_TOKEN_LIMIT_EXCEEDED",
+  "message": "Rate limit exceeded"
+}

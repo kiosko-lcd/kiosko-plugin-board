@@ -1,0 +1,116 @@
+{
+  "data": {
+    "viewer": {
+      "id": "2b7a9e40-5c1d-4f3e-8a6b-1c2d3e4f5a6b",
+      "name": "Ana García",
+      "displayName": "ana",
+      "email": "ana@example.com"
+    },
+    "teams": {
+      "nodes": [
+        {
+          "id": "5e1f3a2b-7c4d-4e8f-9a0b-1c2d3e4f5a6c",
+          "key": "ENG",
+          "name": "Engineering",
+          "organization": {
+            "urlKey": "acme"
+          },
+          "states": {
+            "nodes": [
+              {
+                "id": "8f0e1d2c-0000-4a1b-9c3d-000000000006",
+                "name": "Done",
+                "type": "completed",
+                "position": 3
+              },
+              {
+                "id": "8f0e1d2c-0000-4a1b-9c3d-000000000005",
+                "name": "In Review",
+                "type": "started",
+                "position": 2
+              },
+              {
+                "id": "8f0e1d2c-0000-4a1b-9c3d-000000000004",
+                "name": "In Progress",
+                "type": "started",
+                "position": 1
+              },
+              {
+                "id": "8f0e1d2c-0000-4a1b-9c3d-000000000003",
+                "name": "Todo",
+                "type": "unstarted",
+                "position": 0
+              },
+              {
+                "id": "8f0e1d2c-0000-4a1b-9c3d-000000000002",
+                "name": "Backlog",
+                "type": "backlog",
+                "position": 0
+              },
+              {
+                "id": "8f0e1d2c-0000-4a1b-9c3d-000000000007",
+                "name": "Canceled",
+                "type": "canceled",
+                "position": 4
+              },
+              {
+                "id": "8f0e1d2c-0000-4a1b-9c3d-000000000008",
+                "name": "Duplicate",
+                "type": "duplicate",
+                "position": 5
+              },
+              {
+                "id": "8f0e1d2c-0000-4a1b-9c3d-000000000001",
+                "name": "Triage",
+                "type": "triage",
+                "position": 0
+              }
+            ]
+          },
+          "activeCycle": {
+            "id": "c7d8e9f0-1a2b-4c3d-8e4f-5a6b7c8d9e0f",
+            "number": 12,
+            "name": null,
+            "startsAt": "2026-11-20T00:00:00.000Z",
+            "endsAt": "2026-12-04T00:00:00.000Z",
+            "progress": 0.4125,
+            "issueCountHistory": [
+              20,
+              21,
+              22,
+              22,
+              23,
+              24,
+              24
+            ],
+            "completedIssueCountHistory": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              9,
+              10
+            ]
+          },
+          "members": {
+            "nodes": [
+              {
+                "name": "Ana García",
+                "displayName": "ana"
+              },
+              {
+                "name": "Mei Lin",
+                "displayName": "mei"
+              },
+              {
+                "name": "Luis Pérez",
+                "displayName": "luis"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

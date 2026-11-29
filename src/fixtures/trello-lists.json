@@ -1,0 +1,47 @@
+[
+  {
+    "id": "6b0c1f2e9a1d4c0012ab3501",
+    "name": "To Do",
+    "closed": false,
+    "pos": 16384,
+    "softLimit": null,
+    "idBoard": "6b0c1f2e9a1d4c0012ab34cd",
+    "subscribed": false
+  },
+  {
+    "id": "6b0c1f2e9a1d4c0012ab3502",
+    "name": "Doing",
+    "closed": false,
+    "pos": 32768,
+    "softLimit": "2",
+    "idBoard": "6b0c1f2e9a1d4c0012ab34cd",
+    "subscribed": false
+  },
+  {
+    "id": "6b0c1f2e9a1d4c0012ab3503",
+    "name": "Review",
+    "closed": false,
+    "pos": 49152,
+    "softLimit": null,
+    "idBoard": "6b0c1f2e9a1d4c0012ab34cd",
+    "subscribed": false
+  },
+  {
+    "id": "6b0c1f2e9a1d4c0012ab3504",
+    "name": "Done",
+    "closed": false,
+    "pos": 65536,
+    "softLimit": null,
+    "idBoard": "6b0c1f2e9a1d4c0012ab34cd",
+    "subscribed": false
+  },
+  {
+    "id": "6b0c1f2e9a1d4c0012ab3509",
+    "name": "Old ideas",
+    "closed": true,
+    "pos": 99999,
+    "softLimit": null,
+    "idBoard": "6b0c1f2e9a1d4c0012ab34cd",
+    "subscribed": false
+  }
+]

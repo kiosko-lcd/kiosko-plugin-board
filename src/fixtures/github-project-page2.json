@@ -1,0 +1,174 @@
+{
+  "data": {
+    "viewer": {
+      "login": "octocat"
+    },
+    "organization": {
+      "projectV2": {
+        "title": "Web platform roadmap",
+        "url": "https://github.com/orgs/octo-org/projects/3",
+        "columnField": {
+          "__typename": "ProjectV2SingleSelectField",
+          "id": "PVTSSF_lADOBx9fzc4AjR3izgcQyXg",
+          "name": "Status",
+          "options": [
+            {
+              "id": "f75ad846",
+              "name": "Todo"
+            },
+            {
+              "id": "47fc9ee4",
+              "name": "In Progress"
+            },
+            {
+              "id": "98236657",
+              "name": "In Review"
+            },
+            {
+              "id": "3c1d2e5f",
+              "name": "Done"
+            }
+          ]
+        },
+        "iterationField": {
+          "__typename": "ProjectV2IterationField",
+          "id": "PVTIF_lADOBx9fzc4AjR3izgcQyYk",
+          "name": "Iteration",
+          "configuration": {
+            "iterations": [
+              {
+                "id": "c4f1a2b3",
+                "title": "Iteration 7",
+                "startDate": "2026-11-23",
+                "duration": 14
+              },
+              {
+                "id": "e9a8b7c6",
+                "title": "Iteration 8",
+                "startDate": "2026-12-07",
+                "duration": 14
+              }
+            ]
+          }
+        },
+        "items": {
+          "totalCount": 6,
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "Ng"
+          },
+          "nodes": [
+            {
+              "id": "PVTI_lADOBx9fzc4AjR3izgW3NtE",
+              "isArchived": false,
+              "updatedAt": "2026-11-12T10:00:00Z",
+              "type": "ISSUE",
+              "status": {
+                "__typename": "ProjectV2ItemFieldSingleSelectValue",
+                "name": "Todo",
+                "optionId": "f75ad846",
+                "updatedAt": "2026-11-10T10:00:00Z"
+              },
+              "sprint": {
+                "__typename": "ProjectV2ItemFieldIterationValue",
+                "iterationId": "a1b2c3d4",
+                "title": "Iteration 6",
+                "startDate": "2026-11-09",
+                "duration": 14
+              },
+              "content": {
+                "__typename": "Issue",
+                "title": "Drop the v1 API endpoints",
+                "number": 77,
+                "url": "https://github.com/octo-org/api/issues/77",
+                "repository": {
+                  "name": "api"
+                },
+                "labels": {
+                  "nodes": [
+                    {
+                      "name": "tech-debt"
+                    }
+                  ]
+                },
+                "assignees": {
+                  "nodes": []
+                }
+              }
+            },
+            {
+              "id": "PVTI_lADOBx9fzc4AjR3izgW3NuA",
+              "isArchived": false,
+              "updatedAt": "2026-11-20T09:00:00Z",
+              "type": "ISSUE",
+              "status": {
+                "__typename": "ProjectV2ItemFieldSingleSelectValue",
+                "name": "Done",
+                "optionId": "3c1d2e5f",
+                "updatedAt": "2026-11-20T09:00:00Z"
+              },
+              "sprint": {
+                "__typename": "ProjectV2ItemFieldIterationValue",
+                "iterationId": "c4f1a2b3",
+                "title": "Iteration 7",
+                "startDate": "2026-11-23",
+                "duration": 14
+              },
+              "content": {
+                "__typename": "Issue",
+                "title": "Upgrade to Node 24",
+                "number": 80,
+                "url": "https://github.com/octo-org/api/issues/80",
+                "repository": {
+                  "name": "api"
+                },
+                "labels": {
+                  "nodes": []
+                },
+                "assignees": {
+                  "nodes": [
+                    {
+                      "login": "octocat"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "PVTI_lADOBx9fzc4AjR3izgW3NvQ",
+              "isArchived": true,
+              "updatedAt": "2026-10-01T09:00:00Z",
+              "type": "ISSUE",
+              "status": {
+                "__typename": "ProjectV2ItemFieldSingleSelectValue",
+                "name": "Done",
+                "optionId": "3c1d2e5f",
+                "updatedAt": "2026-10-01T09:00:00Z"
+              },
+              "sprint": null,
+              "content": {
+                "__typename": "Issue",
+                "title": "Old archived card",
+                "number": 12,
+                "url": "https://github.com/octo-org/api/issues/12",
+                "repository": {
+                  "name": "api"
+                },
+                "labels": {
+                  "nodes": []
+                },
+                "assignees": {
+                  "nodes": [
+                    {
+                      "login": "hubot"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

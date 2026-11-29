@@ -1,0 +1,75 @@
+{
+  "data": {
+    "issues": {
+      "pageInfo": {
+        "hasNextPage": true,
+        "endCursor": "8b2f0c4e-aaaa-4bbb-8ccc-000000000101"
+      },
+      "nodes": [
+        {
+          "id": "3a4b5c6d-0000-4e5f-8a9b-000000000101",
+          "identifier": "ENG-101",
+          "title": "Sync calendar invites",
+          "url": "https://linear.app/acme/issue/ENG-101/sync-calendar-invites",
+          "createdAt": "2026-11-01T09:00:00.000Z",
+          "updatedAt": "2026-11-25T10:00:00.000Z",
+          "state": {
+            "id": "8f0e1d2c-0000-4a1b-9c3d-000000000004"
+          },
+          "assignee": {
+            "name": "Ana García",
+            "displayName": "ana"
+          },
+          "labels": {
+            "nodes": [
+              {
+                "name": "Feature"
+              }
+            ]
+          },
+          "stateHistory": {
+            "nodes": [
+              {
+                "startedAt": "2026-11-24T09:00:00.000Z",
+                "stateId": "8f0e1d2c-0000-4a1b-9c3d-000000000004"
+              }
+            ]
+          }
+        },
+        {
+          "id": "3a4b5c6d-0000-4e5f-8a9b-000000000102",
+          "identifier": "ENG-102",
+          "title": "Crash on empty workspace",
+          "url": "https://linear.app/acme/issue/ENG-102/crash-on-empty-workspace",
+          "createdAt": "2026-11-01T09:00:00.000Z",
+          "updatedAt": "2026-11-20T10:00:00.000Z",
+          "state": {
+            "id": "8f0e1d2c-0000-4a1b-9c3d-000000000005"
+          },
+          "assignee": {
+            "name": "Mei Lin",
+            "displayName": "mei"
+          },
+          "labels": {
+            "nodes": [
+              {
+                "name": "Bug"
+              },
+              {
+                "name": "Blocked"
+              }
+            ]
+          },
+          "stateHistory": {
+            "nodes": [
+              {
+                "startedAt": "2026-11-18T16:00:00.000Z",
+                "stateId": "8f0e1d2c-0000-4a1b-9c3d-000000000005"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

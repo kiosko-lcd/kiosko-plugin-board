@@ -1,0 +1,171 @@
+{
+  "data": {
+    "viewer": {
+      "login": "octocat"
+    },
+    "organization": {
+      "projectV2": {
+        "title": "Web platform roadmap",
+        "url": "https://github.com/orgs/octo-org/projects/3",
+        "columnField": {
+          "__typename": "ProjectV2SingleSelectField",
+          "id": "PVTSSF_lADOBx9fzc4AjR3izgcQyXg",
+          "name": "Status",
+          "options": [
+            {
+              "id": "f75ad846",
+              "name": "Todo"
+            },
+            {
+              "id": "47fc9ee4",
+              "name": "In Progress"
+            },
+            {
+              "id": "98236657",
+              "name": "In Review"
+            },
+            {
+              "id": "3c1d2e5f",
+              "name": "Done"
+            }
+          ]
+        },
+        "iterationField": {
+          "__typename": "ProjectV2IterationField",
+          "id": "PVTIF_lADOBx9fzc4AjR3izgcQyYk",
+          "name": "Iteration",
+          "configuration": {
+            "iterations": [
+              {
+                "id": "c4f1a2b3",
+                "title": "Iteration 7",
+                "startDate": "2026-11-23",
+                "duration": 14
+              },
+              {
+                "id": "e9a8b7c6",
+                "title": "Iteration 8",
+                "startDate": "2026-12-07",
+                "duration": 14
+              }
+            ]
+          }
+        },
+        "items": {
+          "totalCount": 6,
+          "pageInfo": {
+            "hasNextPage": true,
+            "endCursor": "Mw"
+          },
+          "nodes": [
+            {
+              "id": "PVTI_lADOBx9fzc4AjR3izgW3Nqg",
+              "isArchived": false,
+              "updatedAt": "2026-11-25T16:40:11Z",
+              "type": "ISSUE",
+              "status": {
+                "__typename": "ProjectV2ItemFieldSingleSelectValue",
+                "name": "In Progress",
+                "optionId": "47fc9ee4",
+                "updatedAt": "2026-11-23T09:12:00Z"
+              },
+              "sprint": {
+                "__typename": "ProjectV2ItemFieldIterationValue",
+                "iterationId": "c4f1a2b3",
+                "title": "Iteration 7",
+                "startDate": "2026-11-23",
+                "duration": 14
+              },
+              "content": {
+                "__typename": "Issue",
+                "title": "Retry failed webhooks with backoff",
+                "number": 412,
+                "url": "https://github.com/octo-org/web-app/issues/412",
+                "repository": {
+                  "name": "web-app"
+                },
+                "labels": {
+                  "nodes": [
+                    {
+                      "name": "bug"
+                    }
+                  ]
+                },
+                "assignees": {
+                  "nodes": [
+                    {
+                      "login": "octocat"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "PVTI_lADOBx9fzc4AjR3izgW3Nrk",
+              "isArchived": false,
+              "updatedAt": "2026-11-24T11:02:45Z",
+              "type": "PULL_REQUEST",
+              "status": {
+                "__typename": "ProjectV2ItemFieldSingleSelectValue",
+                "name": "In Review",
+                "optionId": "98236657",
+                "updatedAt": "2026-11-17T14:30:00Z"
+              },
+              "sprint": {
+                "__typename": "ProjectV2ItemFieldIterationValue",
+                "iterationId": "c4f1a2b3",
+                "title": "Iteration 7",
+                "startDate": "2026-11-23",
+                "duration": 14
+              },
+              "content": {
+                "__typename": "PullRequest",
+                "title": "Dark mode for the settings page",
+                "number": 418,
+                "url": "https://github.com/octo-org/web-app/pull/418",
+                "repository": {
+                  "name": "web-app"
+                },
+                "labels": {
+                  "nodes": [
+                    {
+                      "name": "enhancement"
+                    },
+                    {
+                      "name": "Blocked"
+                    }
+                  ]
+                },
+                "assignees": {
+                  "nodes": [
+                    {
+                      "login": "hubot"
+                    },
+                    {
+                      "login": "octocat"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "PVTI_lADOBx9fzc4AjR3izgW3Ns0",
+              "isArchived": false,
+              "updatedAt": "2026-11-25T08:15:00Z",
+              "type": "DRAFT_ISSUE",
+              "status": null,
+              "sprint": null,
+              "content": {
+                "__typename": "DraftIssue",
+                "title": "Write the release notes",
+                "assignees": {
+                  "nodes": []
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

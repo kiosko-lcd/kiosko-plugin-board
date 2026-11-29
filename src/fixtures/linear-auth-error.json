@@ -1,0 +1,13 @@
+{
+  "errors": [
+    {
+      "message": "Authentication required, not authenticated",
+      "extensions": {
+        "type": "authentication error",
+        "code": "AUTHENTICATION_ERROR",
+        "userError": true,
+        "userPresentableMessage": "Authentication required, not authenticated. Please log in."
+      }
+    }
+  ]
+}

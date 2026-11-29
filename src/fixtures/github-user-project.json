@@ -1,0 +1,124 @@
+{
+  "data": {
+    "viewer": {
+      "login": "octocat"
+    },
+    "organization": null,
+    "user": {
+      "projectV2": {
+        "title": "My tasks",
+        "url": "https://github.com/users/octocat/projects/1",
+        "columnField": {
+          "__typename": "ProjectV2SingleSelectField",
+          "id": "PVTSSF_lADOBx9fzc4AjR3izgcQyXg",
+          "name": "Status",
+          "options": [
+            {
+              "id": "f75ad846",
+              "name": "Todo"
+            },
+            {
+              "id": "47fc9ee4",
+              "name": "In Progress"
+            },
+            {
+              "id": "98236657",
+              "name": "In Review"
+            },
+            {
+              "id": "3c1d2e5f",
+              "name": "Done"
+            }
+          ]
+        },
+        "iterationField": {
+          "__typename": "ProjectV2IterationField",
+          "id": "PVTIF_lADOBx9fzc4AjR3izgcQyYk",
+          "name": "Iteration",
+          "configuration": {
+            "iterations": [
+              {
+                "id": "c4f1a2b3",
+                "title": "Iteration 7",
+                "startDate": "2026-11-23",
+                "duration": 14
+              },
+              {
+                "id": "e9a8b7c6",
+                "title": "Iteration 8",
+                "startDate": "2026-12-07",
+                "duration": 14
+              }
+            ]
+          }
+        },
+        "items": {
+          "totalCount": 1,
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "MQ"
+          },
+          "nodes": [
+            {
+              "id": "PVTI_lADOBx9fzc4AjR3izgW3Nqg",
+              "isArchived": false,
+              "updatedAt": "2026-11-25T16:40:11Z",
+              "type": "ISSUE",
+              "status": {
+                "__typename": "ProjectV2ItemFieldSingleSelectValue",
+                "name": "In Progress",
+                "optionId": "47fc9ee4",
+                "updatedAt": "2026-11-23T09:12:00Z"
+              },
+              "sprint": {
+                "__typename": "ProjectV2ItemFieldIterationValue",
+                "iterationId": "c4f1a2b3",
+                "title": "Iteration 7",
+                "startDate": "2026-11-23",
+                "duration": 14
+              },
+              "content": {
+                "__typename": "Issue",
+                "title": "Retry failed webhooks with backoff",
+                "number": 412,
+                "url": "https://github.com/octo-org/web-app/issues/412",
+                "repository": {
+                  "name": "web-app"
+                },
+                "labels": {
+                  "nodes": [
+                    {
+                      "name": "bug"
+                    }
+                  ]
+                },
+                "assignees": {
+                  "nodes": [
+                    {
+                      "login": "octocat"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "errors": [
+    {
+      "type": "NOT_FOUND",
+      "path": [
+        "organization"
+      ],
+      "locations": [
+        {
+          "line": 3,
+          "column": 3
+        }
+      ],
+      "message": "Could not resolve to an Organization with the login of 'octocat'."
+    }
+  ]
+}

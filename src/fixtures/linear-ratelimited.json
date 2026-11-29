@@ -1,0 +1,13 @@
+{
+  "errors": [
+    {
+      "message": "Rate limit exceeded",
+      "extensions": {
+        "code": "RATELIMITED",
+        "type": "ratelimited",
+        "userError": true,
+        "userPresentableMessage": "You have exceeded the rate limit. Please try again later."
+      }
+    }
+  ]
+}
