@@ -161,7 +161,9 @@ test('empty: Stale and Mine pass their turn when there is nothing; every widget 
   for (const w of WIDGETS) assert.equal(at(w, v.unconfigured!), true, w.id);
   assert.equal(widgetState(board, 'empty', { now: NOW, sources: { [SOURCE]: v.demo! }, options: { hideColumns: ['*'] } }), true);
   const s = renderWidget(stale, { size: { w: 320, h: 200 }, locale: 'es', now: NOW, sources: { [SOURCE]: v['empty lists']! } });
-  assert.deepEqual(s.texts, ['Nada bloqueado ni estancado']);
+  // On one line or wrapped, as the font measures it: the words, whole.
+  assert.equal(s.texts.join(' '), 'Nada bloqueado ni estancado');
+  assert.equal(s.outside, 0);
 });
 
 test('before any data and while not set up: a message, not an empty tile', () => {
