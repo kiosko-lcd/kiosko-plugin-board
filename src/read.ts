@@ -17,7 +17,7 @@ import { providerOf } from './providers/index.ts';
 import type { ProviderOptions } from './providers/provider.ts';
 import type { BoardData, ProviderId } from './types.ts';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 export const AGENT = `kiosko-plugin-board/${VERSION}`;
 
 export type Options = ProviderOptions & BoardOptions;

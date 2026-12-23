@@ -9,7 +9,7 @@
     "zh-Hans": "看板",
     "zh-Hant": "看板"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": {
     "en": "Your kanban board at a glance: cards per column with work-in-progress limits (amber over, red far over), what is assigned to you, and what is blocked or stuck in a column, with the sprint’s progress. GitHub Projects, GitLab issue boards (a group’s or a project’s, gitlab.com or self-managed), Trello or Linear; one profile per board.",
     "es": "Tu tablero kanban de un vistazo: tarjetas por columna con límites de trabajo en curso (ámbar por encima, rojo muy por encima), lo que tienes asignado y lo bloqueado o estancado en una columna, con el avance del sprint. GitHub Projects, tableros de incidencias de GitLab (de un grupo o un proyecto, gitlab.com o propio), Trello o Linear; un perfil por tablero.",
