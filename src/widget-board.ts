@@ -95,9 +95,10 @@ function drawRows(g: Graphics, ctx: Ctx, cols: Column[], cycle: Cycle | null, sc
   const { box, kit, theme } = ctx;
   const c = theme.colors;
   const n = cols.length + (cycle ? 1 : 0);
-  const rowH = clamp(box.h / n, 20, 46);
-  const size = clamp(Math.round(rowH * 0.42), MIN_PX, 18);
-  const barH = rowH >= 28 ? clamp(Math.round(rowH * 0.14), 3, 6) : 0;
+  // Rows, text and bars grow with the tile, in proportion to its width: in a tall one the bars take the room.
+  const rowH = clamp(box.h / n, 20, Math.max(46, box.w * 0.35));
+  const size = clamp(Math.round(rowH * 0.42), MIN_PX, Math.max(18, Math.round(box.w * 0.055)));
+  const barH = rowH >= 28 ? clamp(Math.round(rowH * 0.14), 3, Math.max(6, box.w * 0.05)) : 0;
   // Text and bar as one block, centred in the row.
   const block = size + (barH ? size * 0.35 + barH : 0);
   cols.forEach((col, i) => {
@@ -134,28 +135,30 @@ function drawCells(g: Graphics, ctx: Ctx, cols: Column[], cycle: Cycle | null, s
   const c = theme.colors;
   const withCycle = !!cycle && cycleCell(box.w, cols.length);
   const k = cols.length + (withCycle ? 1 : 0);
-  const gap = clamp(Math.round(box.w * 0.012), 4, 14);
+  const gap = clamp(Math.round(box.w * 0.025), 4, 40);
   const cw = (box.w - gap * (k - 1)) / k;
   const H = box.h;
-  const nameSize = clamp(Math.round(Math.min(H * 0.17, cw / 7)), MIN_PX, 20);
-  const barH = H >= 60 ? clamp(Math.round(H * 0.06), 3, 8) : 0;
+  const nameSize = clamp(Math.round(Math.min(H * 0.17, cw / 7)), MIN_PX, Math.max(20, Math.round(H * 0.11)));
+  const barH = H >= 60 ? clamp(Math.round(H * 0.06), 3, Math.max(8, H * 0.05)) : 0;
   const room = H - nameSize * 1.35 - (barH ? barH + 8 : 2);
-  const big = clamp(Math.round(room * 0.82), MIN_PX, 72);
+  const big = clamp(Math.round(room * 0.82), MIN_PX, Math.max(72, Math.round(H * 0.5)));
+  const afterSize = Math.max(MIN_PX, Math.round(big * 0.38));
+  const fAfter = { size: afterSize, family: theme.fonts.sans, color: c.inkDim };
+  const sizeOf = (value: string, after: string) => kit.fitSize(g, value, Math.max(1, cw * 0.94 - (after ? kit.measureTracked(g, after, fAfter) + 2 : 0)), { size: big, family: theme.fonts.sansBold }, MIN_PX);
+  // The counts all at one size: a "4/3" smaller than the "7" next to it would read as less.
+  const counts = Math.min(...cols.map((col) => sizeOf(String(col.count), countText(col).limit)));
   const cell = (i: number, name: string, nameColor: string, value: string, valueColor: string, after: string, bar: () => void, optional = false) => {
     const x = box.x + i * (cw + gap);
     const fName = { size: nameSize, family: theme.fonts.sans, color: nameColor };
     kit.drawTracked(g, kit.truncate(g, name, cw, fName), x, box.y + nameSize * 0.95, fName);
-    const afterSize = Math.max(MIN_PX, Math.round(big * 0.45));
-    const fAfter = { size: afterSize, family: theme.fonts.sans, color: c.inkDim };
-    let aw = after ? kit.measureTracked(g, after, fAfter) : 0;
-    let size = kit.fitSize(g, value, Math.max(1, cw - aw), { size: big, family: theme.fonts.sansBold }, MIN_PX);
+    let size = Math.min(counts, sizeOf(value, after));
     // What follows a number only if the number keeps most of its size: "8 d left" gives way, a limit stays.
-    if (optional && aw && size < big * 0.8) {
-      aw = 0;
+    if (optional && after && size < counts * 0.8) {
       after = '';
-      size = kit.fitSize(g, value, cw, { size: big, family: theme.fonts.sansBold }, MIN_PX);
+      size = Math.min(counts, sizeOf(value, after));
     }
-    const base = box.y + nameSize * 1.35 + (room + size * 0.72) / 2;
+    const aw = after ? kit.measureTracked(g, after, fAfter) : 0;
+    const base = box.y + nameSize * 1.35 + (room + counts * 0.72) / 2;
     const vw = kit.drawTracked(g, value, x, base, { size, family: theme.fonts.sansBold, color: valueColor });
     if (after && vw + 2 + aw <= cw) kit.drawTracked(g, after, x + vw + 2, base, fAfter);
     if (barH) bar();
@@ -236,7 +239,16 @@ function drawCounts(g: Graphics, ctx: Ctx, cols: Column[], cycle: Cycle | null):
     const perLine = Math.ceil(chips.length / maxLines);
     const slot = box.w / perLine;
     nameMax = Math.max(0, slot - size * 0.9 - Math.max(...chips.map((ch) => kit.measureTracked(g, ch.value + ch.after, { size, family: theme.fonts.sansBold }))) - size * 0.35);
-    lines = Array.from({ length: maxLines }, (_, l) => chips.map((_, i) => i).slice(l * perLine, (l + 1) * perLine)).filter((x) => x.length);
+    if (nameMax < size * 2) {
+      // Not even two letters of each name: the numbers alone, in the board's order, as big as they fit.
+      nameMax = 0;
+      for (let s = clamp(Math.round(box.h * 0.6), MIN_PX, 40); s > size; s--) {
+        if (chips.reduce((sum, ch) => sum + kit.measureTracked(g, ch.value, { size: s, family: theme.fonts.sansBold }) + (ch.after ? kit.measureTracked(g, ch.after, { size: s, family: theme.fonts.sans }) : 0) + s * 0.9, -s * 0.9) > box.w) continue;
+        size = s;
+        break;
+      }
+    }
+    lines = nameMax === 0 ? [chips.map((_, i) => i)] : Array.from({ length: maxLines }, (_, l) => chips.map((_, i) => i).slice(l * perLine, (l + 1) * perLine)).filter((x) => x.length);
   }
   const lineH = size * 1.35;
   const y0 = box.y + (box.h - lines.length * lineH) / 2;
@@ -247,7 +259,7 @@ function drawCounts(g: Graphics, ctx: Ctx, cols: Column[], cycle: Cycle | null):
     for (const i of line) {
       const ch = chips[i]!;
       const fN = { size, family: theme.fonts.sans, color: c.inkDim };
-      const name = nameMax === Infinity ? ch.name : kit.truncate(g, ch.name, nameMax, fN);
+      const name = nameMax === Infinity ? ch.name : nameMax === 0 ? '' : kit.truncate(g, ch.name, nameMax, fN);
       x += name ? kit.drawTracked(g, name, x, base, fN) + size * 0.35 : 0;
       x += kit.drawTracked(g, ch.value, x, base, { size, family: theme.fonts.sansBold, color: ch.color });
       if (ch.after) x += kit.drawTracked(g, ch.after, x, base, fN);

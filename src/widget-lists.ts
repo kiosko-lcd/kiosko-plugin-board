@@ -25,40 +25,44 @@ interface RowSpec {
 /** How many side-by-side columns of rows a box takes: a wide strip lays the list out in up to four. */
 export const listColumns = (box: { w: number; h: number }): number => (box.w >= 600 && box.w >= box.h * 3 ? Math.min(4, Math.floor(box.w / 320)) : 1);
 
+/** In side-by-side columns there are few rows to each: they may be twice as tall. */
+const STRIP_SIZES = { 'one-line': SIZES['one-line'], detailed: { min: 40, max: 128 } };
+
 function drawCards(g: Graphics, ctx: Ctx, cards: Card[], total: number, spec: RowSpec): void {
   const most = listColumns(ctx.box);
   const opts = ctx.options as { rows?: number; layout?: string };
   if (most <= 1 || cards.length <= 1) return drawColumn(g, ctx, ctx.box, opts, cards, total, spec);
-  // A strip: the cards in up to four columns, rows the same height in all; the last one says how many are left.
-  const gap = 16;
+  // A strip: the cards in two to four columns, no more than rows of 64 px need, rows the same height in all;
+  // the last one says how many are left.
+  const gap = Math.max(16, Math.round(ctx.box.w * 0.025));
   const wOf = (k: number) => (ctx.box.w - gap * (k - 1)) / k;
   const rowsFit = Math.max(1, listLayout({ ...ctx.box, w: wOf(most) }, 1000, { rows: 0 }, { sizes: SIZES, auto: autoLayout }).shown);
-  const per = opts.rows && opts.rows > 0 ? opts.rows : Math.min(rowsFit, Math.ceil(cards.length / most));
+  const per = opts.rows && opts.rows > 0 ? opts.rows : Math.min(rowsFit, Math.max(Math.ceil(cards.length / most), Math.min(Math.ceil(cards.length / 2), Math.floor(ctx.box.h / 64))));
   const k = Math.min(most, Math.ceil(cards.length / per));
   const w = wOf(k);
   for (let j = 0, at = 0; j < k && at < cards.length; j++) {
     const box = { x: ctx.box.x + j * (w + gap), y: ctx.box.y, w, h: ctx.box.h };
     const last = j === k - 1;
     const slice = last ? cards.slice(at) : cards.slice(at, at + per);
-    drawColumn(g, ctx, box, { ...opts, rows: per }, slice, last ? total - at : slice.length, spec);
+    drawColumn(g, ctx, box, { ...opts, rows: per }, slice, last ? total - at : slice.length, spec, STRIP_SIZES);
     at += slice.length;
   }
 }
 
 const autoLayout = (b: { w: number; h: number }, n: number): 'one-line' | 'detailed' => (b.h / Math.max(n, 1) >= 48 && b.w >= 200 ? 'detailed' : 'one-line');
 
-function drawColumn(g: Graphics, ctx0: Ctx, box: Ctx['box'], opts: { rows?: number; layout?: string }, cards: Card[], total: number, spec: RowSpec): void {
+function drawColumn(g: Graphics, ctx0: Ctx, box: Ctx['box'], opts: { rows?: number; layout?: string }, cards: Card[], total: number, spec: RowSpec, sizes = SIZES): void {
   const ctx = { ...ctx0, box };
   const { kit, theme } = ctx;
   const c = theme.colors;
   const plan = listLayout(box, cards.length, opts, {
-    sizes: SIZES,
+    sizes,
     auto: autoLayout,
     minRows: 3,
   });
   // Text also kept in proportion to the width: a narrow tile gets more of each title.
-  const ts = clamp(Math.min(plan.textSize, box.w / 11), MIN_PX, 22);
-  const ds = clamp(Math.min(plan.detailSize, box.w / 14), MIN_PX, 16);
+  const ts = clamp(Math.min(plan.textSize, box.w / 11), MIN_PX, Math.max(22, box.w / 22));
+  const ds = clamp(Math.min(plan.detailSize, box.w / 14), MIN_PX, Math.max(16, ts * 0.7));
   const narrow = box.w < 240;
   const indent = spec.dot ? Math.round(ts * 0.9) : 0;
   plan.rows.forEach((row, i) => {
@@ -70,7 +74,7 @@ function drawColumn(g: Graphics, ctx0: Ctx, box: Ctx['box'], opts: { rows?: numb
     const col = spec.dot?.(card);
     if (col) dot(g, row.x + indent * 0.35, base - ts * 0.32, Math.max(2.5, ts * 0.22), col);
     const r = spec.right(card);
-    const fR = { size: detailed ? ds : clamp(Math.round(ts * 0.85), MIN_PX, 18), family: theme.fonts.sans, color: r.color, align: 'right' as const };
+    const fR = { size: detailed ? ds : clamp(Math.round(ts * 0.85), MIN_PX, Math.max(18, Math.round(ts * 0.8))), family: theme.fonts.sans, color: r.color, align: 'right' as const };
     const room = row.w * (narrow ? 0.34 : 0.45);
     // In a narrow row a word that doesn't fit gives way when the dot already says it ("blocked" in red).
     const right = r.optional && kit.measureTracked(g, r.text, fR) > room ? '' : kit.truncate(g, r.text, room, fR);
