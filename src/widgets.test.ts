@@ -186,3 +186,21 @@ test('board: GitLab\'s Open and Closed in the panel\'s language; an issue in two
   const m = renderWidget(mine, { size: { w: 480, h: 480 }, locale: 'es', now: NOW, sources: { [SOURCE]: d }, options: { layout: 'detailed' } });
   assert.ok(m.texts.includes('Abiertas') || m.texts.some((t) => t.includes('~')), m.texts.join(' | '));
 });
+
+test('board: a tile too small for the names shows the numbers; a wide cell keeps the limit after its count', () => {
+  const small = renderWidget(board, { size: { w: 104, h: 24 }, locale: 'en', now: NOW });
+  assert.deepEqual(small.texts, ['7', '3', '4', '/3', '4', '/2']);
+  assert.equal(small.outside, 0);
+  const cells = renderWidget(board, { size: { w: 460, h: 170 }, locale: 'en', now: NOW });
+  assert.ok(cells.texts.includes('/3') && cells.texts.includes('/2'), cells.texts.join(' | '));
+});
+
+test('big tiles: the text grows with them, in every widget and language', () => {
+  for (const w of WIDGETS)
+    for (const locale of LOCALES)
+      for (const size of [{ w: 1880, h: 1020 }, { w: 1880, h: 400 }, { w: 1040, h: 1850 }]) {
+        const biggest = Math.max(...sizesOf(w, demoData(NOW), size, locale).map((x) => x.size));
+        assert.ok(biggest >= 24, `${w.id} ${size.w}x${size.h} ${locale}: ${biggest} px`);
+        assert.equal(renderWidget(w, { size, locale, now: NOW }).outside, 0);
+      }
+});
